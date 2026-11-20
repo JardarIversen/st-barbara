@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "sourceDocument": {
+    "description": "«Messetid-avvik desember 2026–april 2027» (Messeplan.docx), sendt av p. Trym Hellevig på e-post «Oppdatert messeplan» fredag 20. november 2026 kl. 14.19 («foreløpig messeplan frem til og med april»), pluss oppfølgende e-post samme dag kl. 15.04: polsk messe 19. desember er avlyst og blir 26. desember kl. 18.00 i stedet; spansk messe 26. desember kl. 16.00 som vanlig. Dokumentet lister bare avvik fra den faste messeplanen; rød tekst i dokumentet ser ut til å markere nye eller endrede linjer. Det er visuelt kontrollert. Rettelse: e-posten 30. oktober (rjukan-desember-2026.json) ble tolket som at julemessen på Rjukan 25. desember var flyttet til 5. desember. Det nye dokumentet har begge messene (5. desember i rødt, «flyttet fra søndag», og julemessen 25. desember i svart), og søndagsbladet 22. november sier at desembermessen er flyttet «fra søndagen». Nøkkelen event:rjukan-christmas-mass:2026-12-25 er derfor satt tilbake til julemessen, og lørdagsmessen 5. desember har fått egen nøkkel. Langfredag og påskeaften har ingen messe; den faste fredagsmessen kl. 18.00 26. mars og lørdagsmessen kl. 12.00 27. mars er avlyst og erstattet av gudstjenesten kl. 15.00 og matvelsignelsen kl. 12.00. Dokumentet sier ingenting om spansk messe kl. 16.00 lørdag 27. mars, Notodden søndag 28. mars (fjerde søndag) eller faste Rjukan-messer i februar–april; disse er ikke endret og må avklares. Korsvei i fastetiden har ikke klokkeslett; den er lagt som merknad på fredagsmessene 12. februar–19. mars. Fra 28. mars gjelder sommertid (+02:00)."
+  },
+  "events": [
+    {
+      "sourceKey": "event:rjukan-mass:2026-12-05",
+      "title": "Messe på Rjukan",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-05T17:00:00+01:00",
+      "placeKeys": [
+        "place:rjukan-kirke"
+      ],
+      "summary": "Messen på Rjukan i desember er flyttet fra søndagen til lørdag 5. desember i Rjukan kirke. I januar er messen igjen som vanlig på søndag.",
+      "body": [
+        "Messen på Rjukan i desember er flyttet fra søndagen og blir lørdag 5. desember kl. 17.00 i Rjukan kirke, Kirkebakken 1, 3660 Rjukan.",
+        "I januar er messen igjen som vanlig: søndag 3. januar kl. 17.00."
+      ],
+      "promotionFrom": "2026-11-20T13:58:22+01:00",
+      "promotionUntil": "2026-12-05T17:00:00+01:00",
+      "sourceBulletinKeys": [
+        "bulletin:2026-11-22"
+      ],
+      "translations": {
+        "en": {
+          "title": "Holy Mass in Rjukan",
+          "summary": "The December Mass in Rjukan has been moved from the Sunday to Saturday 5 December at Rjukan Church. In January, Mass is back on Sunday as usual.",
+          "body": [
+            "The December Mass in Rjukan has been moved from the Sunday and will be on Saturday 5 December at 17:00 at Rjukan Church, Kirkebakken 1, 3660 Rjukan.",
+            "In January, Mass will be as usual again: Sunday 3 January at 17:00."
+          ]
+        }
+      }
+    },
+    {
+      "sourceKey": "event:rjukan-christmas-mass:2026-12-25",
+      "title": "Julemesse på Rjukan",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-25T17:00:00+01:00",
+      "placeKeys": [
+        "place:rjukan-kirke"
+      ],
+      "summary": "Julemesse på juledag i Rjukan kirke.",
+      "body": "Julemesse fredag 25. desember kl. 17.00 i Rjukan kirke, Kirkebakken 1, 3660 Rjukan.",
+      "promotionFrom": null,
+      "promotionUntil": null,
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Christmas Mass in Rjukan",
+          "summary": "Christmas Mass on Christmas Day at Rjukan Church.",
+          "body": "Christmas Mass on Friday 25 December at 17:00 at Rjukan Church, Kirkebakken 1, 3660 Rjukan."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:kongsberg-mass:2027-01-11",
+      "title": "Messe",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-01-11T18:30:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Ekstra mandagsmesse før menighetsrådsmøtet.",
+      "body": "Messe mandag 11. januar kl. 18.30. Menighetsrådsmøte etter messen.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Holy Mass",
+          "summary": "An additional Monday Mass before the parish council meeting.",
+          "body": "Holy Mass on Monday 11 January at 18:30. Parish council meeting after Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:candlemas:2027-02-02",
+      "title": "Kyndelsmesse",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-02-02T18:00:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Messe på kyndelsmesse, festen for Herrens fremstilling i templet.",
+      "body": "Kyndelsmesse tirsdag 2. februar kl. 18.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Candlemas",
+          "summary": "Holy Mass on Candlemas, the feast of the Presentation of the Lord.",
+          "body": "Candlemas Mass on Tuesday 2 February at 18:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:ash-wednesday-mass:2027-02-10",
+      "title": "Messe – askeonsdag",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-02-10T18:00:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "language": "nb",
+      "summary": "Askeonsdag innleder fastetiden. Messen denne onsdagen er på norsk i stedet for engelsk.",
+      "body": "Messe på norsk askeonsdag 10. februar kl. 18.00. Den vanlige onsdagsmessen på engelsk utgår denne dagen.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Holy Mass – Ash Wednesday",
+          "summary": "Ash Wednesday begins Lent. The Mass this Wednesday is in Norwegian instead of English.",
+          "body": "Holy Mass in Norwegian on Ash Wednesday, 10 February, at 18:00. The usual Wednesday Mass in English is cancelled that day."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:good-friday-service:2027-03-26",
+      "title": "Langfredagsgudstjeneste",
+      "eventType": "other",
+      "status": "scheduled",
+      "startsAt": "2027-03-26T15:00:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Gudstjeneste langfredag. Det er ingen messe denne dagen.",
+      "body": "Gudstjeneste langfredag 26. mars kl. 15.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Good Friday liturgy",
+          "summary": "Good Friday liturgy. There is no Mass on this day.",
+          "body": "Good Friday liturgy on 26 March at 15:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:food-blessing:2027-03-27",
+      "title": "Matvelsignelse",
+      "eventType": "other",
+      "status": "scheduled",
+      "startsAt": "2027-03-27T12:00:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Velsignelse av påskematen påskeaften.",
+      "body": "Matvelsignelse lørdag 27. mars kl. 12.00. Påskenattsvigilien er samme kveld kl. 22.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Blessing of Easter food",
+          "summary": "Blessing of the Easter food on Holy Saturday.",
+          "body": "Blessing of food on Saturday 27 March at 12:00. The Easter Vigil is the same evening at 22:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:easter-vigil:2027-03-27",
+      "title": "Påskenattsvigilie",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-03-27T22:00:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Påskenattens vigilie, Kirkens største feiring av Kristi oppstandelse.",
+      "body": "Påskenattsvigilie lørdag 27. mars kl. 22.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Easter Vigil",
+          "summary": "The Easter Vigil, the Church’s greatest celebration of the Resurrection of Christ.",
+          "body": "Easter Vigil on Saturday 27 March at 22:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:rjukan-mass:2027-03-28",
+      "title": "Messe på Rjukan",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-03-28T17:00:00+02:00",
+      "placeKeys": [
+        "place:rjukan-kirke"
+      ],
+      "summary": "Messe på påskedag i Rjukan kirke.",
+      "body": "Messe påskedag søndag 28. mars kl. 17.00 i Rjukan kirke, Kirkebakken 1, 3660 Rjukan.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Holy Mass in Rjukan",
+          "summary": "Holy Mass on Easter Sunday at Rjukan Church.",
+          "body": "Holy Mass on Easter Sunday, 28 March, at 17:00 at Rjukan Church, Kirkebakken 1, 3660 Rjukan."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:mo-easter-mass:2027-03-29",
+      "title": "Påskedagsmesse på Mo",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-03-29T12:00:00+02:00",
+      "placeKeys": [
+        "place:mo-kirke"
+      ],
+      "summary": "Påskemesse i Mo kirke andre påskedag.",
+      "body": "Påskedagsmesse mandag 29. mars kl. 12.00 i Mo kirke.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Easter Mass in Mo",
+          "summary": "Easter Mass at Mo Church on Easter Monday.",
+          "body": "Easter Mass on Monday 29 March at 12:00 at Mo Church."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:notodden-easter-mass:2027-03-29",
+      "title": "Påskedagsmesse på Notodden",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-03-29T17:00:00+02:00",
+      "placeKeys": [
+        "place:notodden"
+      ],
+      "summary": "Påskemesse på Notodden andre påskedag.",
+      "body": "Påskedagsmesse mandag 29. mars kl. 17.00 på Notodden.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Easter Mass in Notodden",
+          "summary": "Easter Mass in Notodden on Easter Monday.",
+          "body": "Easter Mass on Monday 29 March at 17:00 in Notodden."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:annunciation-mass:2027-04-05",
+      "title": "Messe – Herrens bebudelse",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-04-05T18:00:00+02:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Messe på høytiden for Herrens bebudelse, som i år feires mandag 5. april fordi 25. mars er skjærtorsdag.",
+      "body": "Messe mandag 5. april kl. 18.00 på høytiden for Herrens bebudelse.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "title": "Holy Mass – The Annunciation of the Lord",
+          "summary": "Holy Mass on the solemnity of the Annunciation of the Lord, celebrated this year on Monday 5 April because 25 March is Holy Thursday.",
+          "body": "Holy Mass on Monday 5 April at 18:00 for the solemnity of the Annunciation of the Lord."
+        }
+      }
+    }
+  ],
+  "massExceptions": [
+    {
+      "sourceKey": "mass-exception:kongsberg-saturday-pl-2026-12-19",
+      "scheduleKey": "mass-schedule:kongsberg:saturday:pl:1800",
+      "scope": "singleOccurrence",
+      "changeType": "rescheduled",
+      "occurrenceDate": "2026-12-19",
+      "newStartsAt": "2026-12-26T18:00:00+01:00",
+      "publicNote": "Messen på polsk 19. desember er avlyst og feires lørdag 26. desember kl. 18.00 i stedet.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "The Holy Mass in Polish on 19 December is cancelled and will be celebrated on Saturday 26 December at 18:00 instead."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-friday-nb-2026-12-25",
+      "scheduleKey": "mass-schedule:kongsberg:friday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "rescheduled",
+      "occurrenceDate": "2026-12-25",
+      "newStartsAt": "2026-12-25T11:00:00+01:00",
+      "titleOverride": "Julemesse",
+      "publicNote": "Juledag. Julemesse på Rjukan kl. 17.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "titleOverride": "Christmas Mass",
+          "publicNote": "Christmas Day. Christmas Mass in Rjukan at 17:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-nb-2027-01-03",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:nb:1100",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2027-01-03",
+      "publicNote": "Julefest på Raumyr skole erstatter kirkekaffen.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "A Christmas party at Raumyr School replaces coffee after Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-en-2027-01-03",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:en:1300",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2027-01-03",
+      "titleOverride": "Familiemesse",
+      "publicNote": "Familiemessen kl. 13.00 utgår. Julefest på Raumyr skole erstatter kirkekaffen.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "titleOverride": "Family Mass",
+          "publicNote": "The Family Mass at 13:00 is cancelled. A Christmas party at Raumyr School replaces coffee after Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-wednesday-en-2027-02-10",
+      "scheduleKey": "mass-schedule:kongsberg:wednesday:en:1800",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2027-02-10",
+      "relatedEventKey": "event:ash-wednesday-mass:2027-02-10",
+      "publicNote": "Askeonsdag: messen kl. 18.00 er på norsk denne dagen.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "Ash Wednesday: the Mass at 18:00 is in Norwegian that day."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-friday-nb-lent:2027",
+      "scheduleKey": "mass-schedule:kongsberg:friday:nb:1800",
+      "scope": "dateRange",
+      "changeType": "changed",
+      "rangeStart": "2027-02-12",
+      "rangeEnd": "2027-03-19",
+      "publicNote": "Korsvei før messen i fastetiden.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "Stations of the Cross before Mass during Lent."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-thursday-nb-2027-03-25",
+      "scheduleKey": "mass-schedule:kongsberg:thursday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2027-03-25",
+      "titleOverride": "Messe – skjærtorsdag",
+      "publicNote": "Tilbedelse i menighetssalen etter messen.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "titleOverride": "Holy Mass – Holy Thursday",
+          "publicNote": "Adoration in the parish hall after Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-friday-nb-2027-03-26",
+      "scheduleKey": "mass-schedule:kongsberg:friday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2027-03-26",
+      "relatedEventKey": "event:good-friday-service:2027-03-26",
+      "publicNote": "Langfredag: ingen messe. Gudstjeneste kl. 15.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "Good Friday: no Mass. Good Friday liturgy at 15:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-saturday-nb-2027-03-27",
+      "scheduleKey": "mass-schedule:kongsberg:saturday:nb:1200",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2027-03-27",
+      "relatedEventKey": "event:food-blessing:2027-03-27",
+      "publicNote": "Påskeaften: ingen messe kl. 12.00. Matvelsignelse kl. 12.00 og påskenattsvigilie kl. 22.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "Holy Saturday: no Mass at 12:00. Blessing of food at 12:00 and Easter Vigil at 22:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-nb-2027-03-28",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:nb:1100",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2027-03-28",
+      "titleOverride": "Messe – påskedag",
+      "publicNote": "Påskedag.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "titleOverride": "Holy Mass – Easter Sunday",
+          "publicNote": "Easter Sunday."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-en-2027-03-28",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:en:1300",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2027-03-28",
+      "titleOverride": "Påskedagsmesse på engelsk",
+      "publicNote": "Påskedag.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "titleOverride": "Easter Sunday Mass in English",
+          "publicNote": "Easter Sunday."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-saturday-nb-2027-04-17",
+      "scheduleKey": "mass-schedule:kongsberg:saturday:nb:1200",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2027-04-17",
+      "publicNote": "Messen kl. 12.00 utgår.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "The Holy Mass at 12:00 is cancelled."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:mo-before-third-sunday-nb-2027-04-17",
+      "scheduleKey": "mass-schedule:mo:before-third-sunday:nb:1700",
+      "scope": "singleOccurrence",
+      "changeType": "rescheduled",
+      "occurrenceDate": "2027-04-17",
+      "newStartsAt": "2027-04-18T17:00:00+02:00",
+      "publicNote": "Messen på Mo er flyttet fra lørdag 17. april til søndag 18. april kl. 17.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "The Holy Mass in Mo is moved from Saturday 17 April to Sunday 18 April at 17:00."
+        }
+      }
+    }
+  ]
+}
