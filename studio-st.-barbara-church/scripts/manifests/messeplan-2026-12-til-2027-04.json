@@ -1,8 +1,31 @@
 {
   "schemaVersion": 1,
   "sourceDocument": {
-    "description": "«Messetid-avvik desember 2026–april 2027» (Messeplan.docx), sendt av p. Trym Hellevig på e-post «Oppdatert messeplan» fredag 20. november 2026 kl. 14.19 («foreløpig messeplan frem til og med april»), pluss oppfølgende e-post samme dag kl. 15.04: polsk messe 19. desember er avlyst og blir 26. desember kl. 18.00 i stedet; spansk messe 26. desember kl. 16.00 som vanlig. Dokumentet lister bare avvik fra den faste messeplanen; rød tekst i dokumentet ser ut til å markere nye eller endrede linjer. Det er visuelt kontrollert. Rettelse: e-posten 30. oktober (rjukan-desember-2026.json) ble tolket som at julemessen på Rjukan 25. desember var flyttet til 5. desember. Det nye dokumentet har begge messene (5. desember i rødt, «flyttet fra søndag», og julemessen 25. desember i svart), og søndagsbladet 22. november sier at desembermessen er flyttet «fra søndagen». Nøkkelen event:rjukan-christmas-mass:2026-12-25 er derfor satt tilbake til julemessen, og lørdagsmessen 5. desember har fått egen nøkkel. Langfredag og påskeaften har ingen messe; den faste fredagsmessen kl. 18.00 26. mars og lørdagsmessen kl. 12.00 27. mars er avlyst og erstattet av gudstjenesten kl. 15.00 og matvelsignelsen kl. 12.00. Dokumentet sier ingenting om spansk messe kl. 16.00 lørdag 27. mars, Notodden søndag 28. mars (fjerde søndag) eller faste Rjukan-messer i februar–april; disse er ikke endret og må avklares. Korsvei i fastetiden har ikke klokkeslett; den er lagt som merknad på fredagsmessene 12. februar–19. mars. Fra 28. mars gjelder sommertid (+02:00)."
+    "description": "«Messetid-avvik desember 2026–april 2027» (Messeplan.docx), sendt av p. Trym Hellevig på e-post «Oppdatert messeplan» fredag 20. november 2026 kl. 14.19 («foreløpig messeplan frem til og med april»), pluss oppfølgende e-post samme dag kl. 15.04: polsk messe 19. desember er avlyst og blir 26. desember kl. 18.00 i stedet; spansk messe 26. desember kl. 16.00 som vanlig. Dokumentet lister bare avvik fra den faste messeplanen; rød tekst i dokumentet ser ut til å markere nye eller endrede linjer. Det er visuelt kontrollert. Rettelse: e-posten 30. oktober (rjukan-desember-2026.json) ble tolket som at julemessen på Rjukan 25. desember var flyttet til 5. desember. Det nye dokumentet har begge messene (5. desember i rødt, «flyttet fra søndag», og julemessen 25. desember i svart), og søndagsbladet 22. november sier at desembermessen er flyttet «fra søndagen». Nøkkelen event:rjukan-christmas-mass:2026-12-25 er derfor satt tilbake til julemessen, og lørdagsmessen 5. desember har fått egen nøkkel. Langfredag og påskeaften har ingen messe; den faste fredagsmessen kl. 18.00 26. mars og lørdagsmessen kl. 12.00 27. mars er avlyst og erstattet av gudstjenesten kl. 15.00 og matvelsignelsen kl. 12.00. Avklart i svar fra p. Trym lørdag 21. november 2026 kl. 10.41: (1) spansk messe påskeaften 27. mars utgår, fordi det ikke feires messe den dagen; han avtaler med p. Joel om den flyttes eller bare avlyses, og en eventuell ny dato er ikke lagt inn. (2) Den ordinære messen på Notodden påskedag 28. mars (fjerde søndag) avlyses; påskedagsmessen på Notodden mandag 29. mars er ekstramessen de får i stedet, mens p. Trym feirer messe på Rjukan 28. mars. (3) Rjukan har fast messe første søndag i måneden kl. 17.00 i Rjukan kirke; utleier gir beskjed hvis kirken er opptatt. Den faste messeplanen gjelder fra 1. februar 2027, fordi messene til og med 3. januar allerede ligger inne som egne hendelser; ingen sluttdato er satt. Påskedagsmessen på Rjukan 28. mars er en ekstramesse i tillegg til 7. mars og 4. april. Korsvei i fastetiden har ikke klokkeslett; den er lagt som merknad på fredagsmessene 12. februar–19. mars. Fra 28. mars gjelder sommertid (+02:00)."
   },
+  "massSchedules": [
+    {
+      "sourceKey": "mass-schedule:rjukan-kirke:sunday:nb:1700",
+      "title": "Messe på Rjukan",
+      "status": "active",
+      "placeKey": "place:rjukan-kirke",
+      "language": "nb",
+      "anchorWeekday": "sunday",
+      "recurrenceType": "monthlyWeeks",
+      "dayOffset": 0,
+      "startTime": "17:00",
+      "durationMinutes": 60,
+      "validFrom": "2027-02-01",
+      "weeksOfMonth": [
+        1
+      ],
+      "translations": {
+        "en": {
+          "title": "Holy Mass in Rjukan"
+        }
+      }
+    }
+  ],
   "events": [
     {
       "sourceKey": "event:rjukan-mass:2026-12-05",
@@ -226,13 +249,13 @@
       "placeKeys": [
         "place:notodden"
       ],
-      "summary": "Påskemesse på Notodden andre påskedag.",
+      "summary": "Påskemesse på Notodden andre påskedag, i stedet for den vanlige søndagsmessen påskedag.",
       "body": "Påskedagsmesse mandag 29. mars kl. 17.00 på Notodden.",
       "sourceBulletinKeys": [],
       "translations": {
         "en": {
           "title": "Easter Mass in Notodden",
-          "summary": "Easter Mass in Notodden on Easter Monday.",
+          "summary": "Easter Mass in Notodden on Easter Monday, instead of the usual Sunday Mass on Easter Sunday.",
           "body": "Easter Mass on Monday 29 March at 17:00 in Notodden."
         }
       }
@@ -455,6 +478,35 @@
       "translations": {
         "en": {
           "publicNote": "The Holy Mass in Mo is moved from Saturday 17 April to Sunday 18 April at 17:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-saturday-es-2027-03-27",
+      "scheduleKey": "mass-schedule:kongsberg:saturday:es:1600",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2027-03-27",
+      "publicNote": "Påskeaften feires det ikke messe, så messen på spansk utgår.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "No Mass is celebrated on Holy Saturday, so the Holy Mass in Spanish is cancelled."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:notodden-sunday-nb-2027-03-28",
+      "scheduleKey": "mass-schedule:notodden:sunday:nb:1700",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2027-03-28",
+      "relatedEventKey": "event:notodden-easter-mass:2027-03-29",
+      "publicNote": "Erstattes av påskedagsmesse på Notodden mandag 29. mars kl. 17.00.",
+      "sourceBulletinKeys": [],
+      "translations": {
+        "en": {
+          "publicNote": "Replaced by an Easter Mass in Notodden on Monday 29 March at 17:00."
         }
       }
     }
