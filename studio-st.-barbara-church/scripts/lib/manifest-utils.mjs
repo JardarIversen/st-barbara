@@ -147,6 +147,20 @@ export function validateManifest(manifest, baseDirectory) {
     }
   }
 
+  for (const [collection, items] of [
+    ['massExceptions', manifest.massExceptions],
+    ['events', manifest.events],
+  ]) {
+    for (const item of items ?? []) {
+      const sunday = sundayDateOf(collection, item)
+      if (sunday && (item.sourceBulletinKeys?.length ?? 0) > 1) {
+        errors.push(
+          `${item.sourceKey} gjelder søndag ${sunday} og kan bare ha ett søndagsblad i sourceBulletinKeys.`,
+        )
+      }
+    }
+  }
+
   for (const massText of manifest.massTexts ?? []) {
     errors.push(...liturgicalTextErrors(massText.body).map(error => `${massText.sourceKey}: ${error}`))
     if (!massText.massDate || !massText.scheduleKey || !massText.bulletinKey || !massText.body) {
@@ -170,6 +184,17 @@ export function validateManifest(manifest, baseDirectory) {
   }
 
   return errors
+}
+
+// A Sunday has exactly one bulletin as its source: the newest one that mentions it,
+// which is that Sunday's own bulletin once it exists. Date-range exceptions are exempt.
+export function sundayDateOf(collection, item) {
+  const date =
+    collection === 'massExceptions'
+      ? item?.scope === 'dateRange' ? undefined : item?.occurrenceDate
+      : collection === 'events' ? item?.startsAt?.slice(0, 10) : undefined
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) return undefined
+  return new Date(`${date}T12:00:00Z`).getUTCDay() === 0 ? date : undefined
 }
 
 export function resolveFilePath(filePath, baseDirectory) {

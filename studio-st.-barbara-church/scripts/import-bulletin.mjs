@@ -15,6 +15,7 @@ import {
   uniqueReferences,
   validateManifest,
   allManifestItems,
+  sundayDateOf,
 } from './lib/manifest-utils.mjs'
 
 const args = process.argv.slice(2)
@@ -154,9 +155,12 @@ async function resolveReferences(type, sourceKeys = []) {
   return Promise.all(sourceKeys.map((sourceKey) => resolveReference(type, sourceKey)))
 }
 
-async function sourceBulletinReferences(existing, sourceKeys, sourceKey) {
+async function sourceBulletinReferences(existing, sourceKeys, sourceKey, {replace = false} = {}) {
   const incoming = await resolveReferences('bulletin', sourceKeys)
-  const merged = uniqueReferences([...(existing?.sourceBulletins ?? []), ...incoming])
+  // Items on a Sunday keep only the bulletin the manifest names; others accumulate sources.
+  const merged = replace && incoming.length
+    ? uniqueReferences(incoming)
+    : uniqueReferences([...(existing?.sourceBulletins ?? []), ...incoming])
   return merged.map((reference, index) => ({
     ...reference,
     _key: stableKey(sourceKey, 'bulletin', index, reference._ref),
@@ -298,6 +302,7 @@ for (const item of manifest.events ?? []) {
       existing,
       item.sourceBulletinKeys,
       item.sourceKey,
+      {replace: Boolean(sundayDateOf('events', item))},
     ),
   })
 }
@@ -331,6 +336,7 @@ for (const item of manifest.massExceptions ?? []) {
       existing,
       item.sourceBulletinKeys,
       item.sourceKey,
+      {replace: Boolean(sundayDateOf('massExceptions', item))},
     ),
   })
 }

@@ -9,7 +9,7 @@
       "coversUntil": "2026-12-06",
       "pdfPath": "../../../.local/bulletin-2026-11-29/source.pdf",
       "filename": "1. advent 2026.pdf",
-      "internalNotes": "Mottatt fra Jardar i økten 28. november 2026, uten e-post eller andre instrukser; publishedAt er PDF-ens opprettelsestidspunkt (fredag 27. november kl. 15.38). Forsiden sier «1. søndag i advent». Lesningsdato: juledag 2026 er fredag 25. desember, så 4. søndag i advent er 20. desember og 1. søndag i advent søndag 29. november, første søndag i leseår B. Lesningene (Jes 63,16b-17; 64,1a.3-7; Sal 80; 1 Kor 1,3-9; Mk 13,33-37) er bekreftet mot Liturgisk kalender 2026, https://www.katolsk.no/tro/tema/liturgi/2026: «1. søndag i advent», søndag 29. november, «Søndagstekster år B». Kalenderen har torsdag 3. desember som minnedag for «Den hellige Frans Xavier» (bladet: «Franciskus Xaverius», gjengitt som i bladet), og fredag 4. desember har Den hellige Barbara som valgfri minnedag; i menigheten er det skytshelgenens høytid, som bladet sier. Bladet skriver «I Kor»; normalisert til «1 Kor». Alle fire PDF-sider er visuelt kontrollert. Side 2 begynner med «Tenning av adventskransen» (noter og sangtekst); sangen er ikke en lesning og er ikke tatt med i messeteksten. Messetabellen gjelder onsdag 2.–søndag 6. desember og stemmer med den faste messeplanen: lørdag 5. desember er første lørdag (polsk messe kl. 18.00), og søndag 6. desember er første søndag, der kl. 13.00 er familiemessen (samme mønster som 4. oktober og 1. november). Fredag 4. desember: bladet sier «Den hellige Barbara – Høytid» med skriftemål kl. 17.00; messeavviket fra messeplanen er oppdatert med dette. Rjukan-messen lørdag 5. desember kl. 17.00 og januarmessen søndag 3. januar gjentas uendret. Roratemessene: bladet ber nå om én frivillig til frokosten 11. desember; den generelle oppfordringen om frivillige er derfor fjernet fra roratemessen 18. desember. Pavens bønneintensjon og Adventsaksjonen er nye kunngjøringer. Lesningene gjelder bare norsk kl. 11-messe 29. november."
+      "internalNotes": "Mottatt fra Jardar i økten 28. november 2026, uten e-post eller andre instrukser; publishedAt er PDF-ens opprettelsestidspunkt (fredag 27. november kl. 15.38). Forsiden sier «1. søndag i advent». Lesningsdato: juledag 2026 er fredag 25. desember, så 4. søndag i advent er 20. desember og 1. søndag i advent søndag 29. november, første søndag i leseår B. Lesningene (Jes 63,16b-17; 64,1a.3-7; Sal 80; 1 Kor 1,3-9; Mk 13,33-37) er bekreftet mot Liturgisk kalender 2026, https://www.katolsk.no/tro/tema/liturgi/2026: «1. søndag i advent», søndag 29. november, «Søndagstekster år B». Kalenderen har torsdag 3. desember som minnedag for «Den hellige Frans Xavier» (bladet: «Franciskus Xaverius», gjengitt som i bladet), og fredag 4. desember har Den hellige Barbara som valgfri minnedag; i menigheten er det skytshelgenens høytid, som bladet sier. Bladet skriver «I Kor»; normalisert til «1 Kor». Alle fire PDF-sider er visuelt kontrollert. Side 2 begynner med «Tenning av adventskransen» (noter og sangtekst); sangen er ikke en lesning og er ikke tatt med i messeteksten. Messetabellen gjelder onsdag 2.–søndag 6. desember og stemmer med den faste messeplanen: lørdag 5. desember er første lørdag (polsk messe kl. 18.00), og søndag 6. desember er første søndag, der kl. 13.00 er familiemessen (samme mønster som 4. oktober og 1. november). Fredag 4. desember: bladet sier «Den hellige Barbara – Høytid» med skriftemål kl. 17.00; messeavviket fra messeplanen er oppdatert med dette. Rjukan-messen lørdag 5. desember kl. 17.00 og januarmessen søndag 3. januar gjentas uendret. Roratemessene: bladet ber nå om én frivillig til frokosten 11. desember; den generelle oppfordringen om frivillige er derfor fjernet fra roratemessen 18. desember. Pavens bønneintensjon og Adventsaksjonen er nye kunngjøringer. Lesningene gjelder bare norsk kl. 11-messe 29. november. Rettet samme dag: en søndag har bare ett søndagsblad som kilde. Høymessen 29. november (merknaden «1. søndag i advent», opprinnelig fra messetabellen i bladet 22. november) og Rjukan-messen søndag 3. januar har nå bare dette bladet som kilde; importeren erstatter kildelisten for oppføringer på en søndag."
     }
   ],
   "places": [],
@@ -58,7 +58,6 @@
       "summary": "Etter desembermessen på lørdag er messen på Rjukan igjen på søndag, som vanlig.",
       "body": "Messe søndag 3. januar kl. 17.00 i Rjukan kirke, Kirkebakken 1, 3660 Rjukan.",
       "sourceBulletinKeys": [
-        "bulletin:2026-11-22",
         "bulletin:2026-11-29"
       ],
       "translations": {
@@ -343,6 +342,22 @@
     }
   ],
   "massExceptions": [
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-nb-2026-11-29",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:nb:1100",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-11-29",
+      "publicNote": "1. søndag i advent.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-11-29"
+      ],
+      "translations": {
+        "en": {
+          "publicNote": "First Sunday of Advent."
+        }
+      }
+    },
     {
       "sourceKey": "mass-exception:kongsberg-wednesday-en-2026-12-02",
       "scheduleKey": "mass-schedule:kongsberg:wednesday:en:1800",
