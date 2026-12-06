@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 1,
+  "bulletins": [
+    {
+      "sourceKey": "bulletin:2026-12-06",
+      "issueDate": "2026-12-06",
+      "publishedAt": "2026-12-05T14:24:00+01:00",
+      "coversFrom": "2026-12-06",
+      "coversUntil": "2026-12-13",
+      "pdfPath": "../../../.local/bulletin-2026-12-06/source.pdf",
+      "filename": "2. advent 2026.pdf",
+      "internalNotes": "Søndagsark 6/12 fra p. Trym, e-post 5. desember kl. 14.24, med separat Juleprogram 2026.docx. E-posten og programmet bekrefter polsk messe 26. desember kl. 13.00 (rettet fra kl. 18.00). Lesningene gjelder bare norsk kl. 11 den 6. desember. Torsdag 10. desember er messetidene gjengitt uten den avvikende festbetegnelsen «Vår Frue av Lourdes»."
+    }
+  ],
+  "events": [
+    {
+      "sourceKey": "event:immaculate-conception:2026-12-08",
+      "title": "Messe – Jomfru Marias uplettede unnfangelse",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-08T18:00:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Mass – Immaculate Conception of the Blessed Virgin Mary"
+        }
+      }
+    },
+    {
+      "sourceKey": "event:adoration-and-confession:2026-12-10",
+      "title": "Tilbedelse og skriftemål",
+      "eventType": "other",
+      "status": "scheduled",
+      "startsAt": "2026-12-10T17:15:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Adoration and confession"
+        }
+      }
+    },
+    {
+      "sourceKey": "event:rorate-mass:2026-12-11",
+      "title": "Roratemesse",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-11T06:30:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Messe med levende lys før morgengry i adventstiden, en god tradisjon i Kirken. Enkel frokost etter messen.",
+      "body": [
+        "Roratemesse med levende lys før morgengry i adventstiden. Etter messen blir det enkel frokost.",
+        "Vi trenger en frivillig til å lage frokost denne dagen."
+      ],
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Rorate Mass",
+          "summary": "Holy Mass by candlelight before dawn in Advent, a fine tradition in the Church. A simple breakfast after Mass.",
+          "body": [
+            "Rorate Mass by candlelight before dawn in Advent. There will be a simple breakfast after Mass.",
+            "We need a volunteer to make the breakfast on this day."
+          ]
+        }
+      }
+    },
+    {
+      "sourceKey": "event:rorate-mass:2026-12-18",
+      "title": "Roratemesse",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-18T06:30:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Messe med levende lys før morgengry i adventstiden, en god tradisjon i Kirken. Enkel frokost etter messen.",
+      "body": "Roratemesse med levende lys før morgengry i adventstiden. Etter messen blir det enkel frokost.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Rorate Mass",
+          "summary": "Holy Mass by candlelight before dawn in Advent, a fine tradition in the Church. A simple breakfast after Mass.",
+          "body": "Rorate Mass by candlelight before dawn in Advent. There will be a simple breakfast after Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:christmas-mass-en:2026-12-24",
+      "title": "Julemesse på engelsk",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-24T18:00:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "language": "en",
+      "summary": "Julemesse på engelsk julaften i St. Barbara kirke.",
+      "body": "Julemesse på engelsk torsdag 24. desember kl. 18.00. Midnattsmesse samme kveld kl. 23.00.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Christmas Mass in English",
+          "summary": "Christmas Mass in English on Christmas Eve at St. Barbara Church.",
+          "body": "Christmas Mass in English on Thursday 24 December at 18:00. Midnight Mass the same evening at 23:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:midnight-mass:2026-12-24",
+      "title": "Midnattsmesse",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-24T23:00:00+01:00",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "summary": "Midnattsmesse julaften i St. Barbara kirke.",
+      "body": "Midnattsmesse torsdag 24. desember kl. 23.00.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Midnight Mass",
+          "summary": "Midnight Mass on Christmas Eve at St. Barbara Church.",
+          "body": "Midnight Mass on Thursday 24 December at 23:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:rjukan-christmas-mass:2026-12-25",
+      "title": "Julemesse på Rjukan",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-25T17:00:00+01:00",
+      "placeKeys": [
+        "place:rjukan-kirke"
+      ],
+      "summary": "Julemesse på juledag i Rjukan kirke.",
+      "body": "Julemesse fredag 25. desember kl. 17.00 i Rjukan kirke, Kirkebakken 1, 3660 Rjukan.",
+      "promotionFrom": null,
+      "promotionUntil": null,
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Christmas Mass in Rjukan",
+          "summary": "Christmas Mass on Christmas Day at Rjukan Church.",
+          "body": "Christmas Mass on Friday 25 December at 17:00 at Rjukan Church, Kirkebakken 1, 3660 Rjukan."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:notodden-christmas-mass:2026-12-26",
+      "title": "Julemesse på Notodden",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-26T17:00:00+01:00",
+      "placeKeys": [
+        "place:notodden"
+      ],
+      "summary": "Julemesse på Notodden andre juledag.",
+      "body": "Julemesse lørdag 26. desember kl. 17.00 på Notodden.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Christmas Mass in Notodden",
+          "summary": "Christmas Mass in Notodden on Boxing Day.",
+          "body": "Christmas Mass on Saturday 26 December at 17:00 in Notodden."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:rjukan-mass:2027-01-03",
+      "title": "Messe på Rjukan",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2027-01-03T17:00:00+01:00",
+      "placeKeys": [
+        "place:rjukan-kirke"
+      ],
+      "summary": "Etter desembermessen på lørdag er messen på Rjukan igjen på søndag, som vanlig.",
+      "body": "Messe søndag 3. januar kl. 17.00 i Rjukan kirke, Kirkebakken 1, 3660 Rjukan.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Holy Mass in Rjukan",
+          "summary": "After the December Mass on a Saturday, Mass in Rjukan is back on Sunday as usual.",
+          "body": "Holy Mass on Sunday 3 January at 17:00 at Rjukan Church, Kirkebakken 1, 3660 Rjukan."
+        }
+      }
+    },
+    {
+      "sourceKey": "event:christmas-party-raumyr:2027-01-03",
+      "title": "Juletrefest på Raumyr skole",
+      "eventType": "social",
+      "status": "scheduled",
+      "startsAt": "2027-01-03T13:00:00+01:00",
+      "placeKeys": [],
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "title": "Christmas party at Raumyr School",
+          "body": "Christmas party at Raumyr School at 13:00."
+        }
+      },
+      "body": "Juletrefest kl. 13.00 på Raumyr skole."
+    }
+  ],
+  "massExceptions": [
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-nb-2026-12-06",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:nb:1100",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-12-06",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "publicNote": "2. søndag i advent.",
+      "translations": {
+        "en": {
+          "publicNote": "Second Sunday of Advent."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-en-2026-12-06",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:en:1300",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-12-06",
+      "titleOverride": "Familiemesse",
+      "publicNote": "Familiemesse.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "titleOverride": "Family Mass",
+          "publicNote": "Family Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-wednesday-en-2026-12-09",
+      "scheduleKey": "mass-schedule:kongsberg:wednesday:en:1800",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-12-09",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "publicNote": "Den hellige Juan Diego Cuauhtlatoatzin. Rosenkrans etter messen.",
+      "translations": {
+        "en": {
+          "publicNote": "Saint Juan Diego Cuauhtlatoatzin. Rosary after Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-thursday-nb-2026-12-10",
+      "scheduleKey": "mass-schedule:kongsberg:thursday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-12-10",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "publicNote": "Tilbedelse og skriftemål kl. 17.15.",
+      "translations": {
+        "en": {
+          "publicNote": "Adoration and confession at 17:15."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-friday-nb-2026-12-11",
+      "scheduleKey": "mass-schedule:kongsberg:friday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-12-11",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "publicNote": "Den hellige Damasus.",
+      "translations": {
+        "en": {
+          "publicNote": "Saint Damasus.",
+          "titleOverride": "Mass with confirmation candidates"
+        }
+      },
+      "titleOverride": "Messe med konfirmanter"
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-saturday-nb-2026-12-12",
+      "scheduleKey": "mass-schedule:kongsberg:saturday:nb:1200",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-12-12",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "publicNote": "Vår Frue av Guadalupe.",
+      "translations": {
+        "en": {
+          "publicNote": "Our Lady of Guadalupe."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-thursday-nb-2026-12-24",
+      "scheduleKey": "mass-schedule:kongsberg:thursday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2026-12-24",
+      "relatedEventKey": "event:christmas-mass-en:2026-12-24",
+      "publicNote": "Erstattes av julemesse på engelsk kl. 18.00 og midnattsmesse kl. 23.00.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "publicNote": "Replaced by Christmas Mass in English at 18:00 and Midnight Mass at 23:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-friday-nb-2026-12-25",
+      "scheduleKey": "mass-schedule:kongsberg:friday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "rescheduled",
+      "occurrenceDate": "2026-12-25",
+      "newStartsAt": "2026-12-25T11:00:00+01:00",
+      "titleOverride": "Julemesse",
+      "publicNote": "Juledag. Julemesse på Rjukan kl. 17.00.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "titleOverride": "Christmas Mass",
+          "publicNote": "Christmas Day. Christmas Mass in Rjukan at 17:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-saturday-nb-2026-12-26",
+      "scheduleKey": "mass-schedule:kongsberg:saturday:nb:1200",
+      "scope": "singleOccurrence",
+      "changeType": "rescheduled",
+      "occurrenceDate": "2026-12-26",
+      "newPlaceKey": "place:mo-kirke",
+      "titleOverride": "Julemesse på Mo",
+      "publicNote": "Lørdagsmessen kl. 12.00 feires som julemesse i Mo kirke. Julemesse på Notodden kl. 17.00.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "titleOverride": "Christmas Mass in Mo",
+          "publicNote": "The Saturday Mass at 12:00 is celebrated as a Christmas Mass at Mo Church. Christmas Mass in Notodden at 17:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-friday-nb-2027-01-01",
+      "scheduleKey": "mass-schedule:kongsberg:friday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "rescheduled",
+      "occurrenceDate": "2027-01-01",
+      "newStartsAt": "2027-01-01T11:00:00+01:00",
+      "publicNote": "Nyttårsdag. Messen er flyttet til kl. 11.00.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "publicNote": "New Year’s Day. Mass is moved to 11:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-nb-2027-01-03",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:nb:1100",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2027-01-03",
+      "publicNote": "Julefest på Raumyr skole erstatter kirkekaffen.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "publicNote": "A Christmas party at Raumyr School replaces coffee after Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-en-2027-01-03",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:en:1300",
+      "scope": "singleOccurrence",
+      "changeType": "cancelled",
+      "occurrenceDate": "2027-01-03",
+      "titleOverride": "Familiemesse",
+      "publicNote": "Familiemessen kl. 13.00 utgår. Julefest på Raumyr skole erstatter kirkekaffen.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "titleOverride": "Family Mass",
+          "publicNote": "The Family Mass at 13:00 is cancelled. A Christmas party at Raumyr School replaces coffee after Mass."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-saturday-pl-2026-12-19",
+      "scheduleKey": "mass-schedule:kongsberg:saturday:pl:1800",
+      "scope": "singleOccurrence",
+      "changeType": "rescheduled",
+      "occurrenceDate": "2026-12-19",
+      "newStartsAt": "2026-12-26T13:00:00+01:00",
+      "publicNote": "Messen på polsk 19. desember er flyttet til lørdag 26. desember kl. 13.00.",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "translations": {
+        "en": {
+          "publicNote": "The Mass in Polish on 19 December has been moved to Saturday 26 December at 13:00."
+        }
+      }
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-sunday-nb-2026-12-27",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:nb:1100",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-12-27",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "publicNote": "Den hellige familie.",
+      "translations": {
+        "en": {
+          "publicNote": "The Holy Family.",
+          "titleOverride": "Sung Mass – The Holy Family"
+        }
+      },
+      "titleOverride": "Høymesse – Den hellige familie"
+    },
+    {
+      "sourceKey": "mass-exception:kongsberg-thursday-nb-2026-12-31",
+      "scheduleKey": "mass-schedule:kongsberg:thursday:nb:1800",
+      "scope": "singleOccurrence",
+      "changeType": "changed",
+      "occurrenceDate": "2026-12-31",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "publicNote": "Takksigelse for året som har vært.",
+      "translations": {
+        "en": {
+          "publicNote": "In thanksgiving for the past year.",
+          "titleOverride": "Thanksgiving Mass"
+        }
+      },
+      "titleOverride": "Takksigelsesmesse"
+    }
+  ],
+  "announcements": [
+    {
+      "sourceKey": "announcement:pope-prayer-intention:2026-12",
+      "title": "Pavens bønneintensjon for desember",
+      "status": "active",
+      "priority": "normal",
+      "publishedAt": "2026-11-27T15:38:00+01:00",
+      "lastMentionedAt": "2026-12-05T14:24:00+01:00",
+      "appliesUntil": "2026-12-31T23:59:00+01:00",
+      "summary": "Paven ber oss i desember be for enslige foreldre og familier som mangler en mor eller far.",
+      "body": [
+        "For enslige foreldre.",
+        "La oss be for familier som mangler en mor eller far, at de må finne støtte og ledsagelse i Kirken, slik at de hjelpes og styrkes i sin tro."
+      ],
+      "placeKeys": [],
+      "relatedEventKeys": [],
+      "links": [],
+      "translations": {
+        "en": {
+          "title": "The Pope’s prayer intention for December",
+          "summary": "In December the Pope asks us to pray for single parents and for families who are missing a mother or a father.",
+          "body": [
+            "For single parents.",
+            "Let us pray for families who are missing a mother or a father, that they may find support and companionship in the Church, so that they are helped and strengthened in their faith."
+          ]
+        }
+      },
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ]
+    },
+    {
+      "sourceKey": "announcement:advent-campaign:2026",
+      "title": "Adventsaksjonen 2026",
+      "status": "active",
+      "priority": "normal",
+      "publishedAt": "2026-11-27T15:38:00+01:00",
+      "lastMentionedAt": "2026-12-05T14:24:00+01:00",
+      "appliesUntil": "2026-12-24T23:59:00+01:00",
+      "summary": "NUKs adventsaksjon støtter i år Stefanusalliansen og arbeidet for forfulgte kristne i Pakistan. I advent går all inntekt fra kirkekaffen og juleverkstedet til aksjonen.",
+      "body": [
+        "NUKs adventsaksjon er nå i gang, og i år går innsatsen til Stefanusalliansen og arbeidet for forfulgte kristne i Pakistan. Plakater og brosjyrer om årets aksjon finner dere bak i kirken.",
+        "I advent går all inntekt fra kirkekaffen til Adventsaksjonen. Vipps-nummeret til kirkekaffen er #19016.",
+        "Inntektene fra juleverkstedet lørdag 5. desember går også til Adventsaksjonen."
+      ],
+      "placeKeys": [],
+      "relatedEventKeys": [
+        "event:children-christmas-workshop:2026-12-05"
+      ],
+      "links": [],
+      "translations": {
+        "en": {
+          "title": "The Advent campaign 2026",
+          "summary": "This year NUK’s Advent campaign supports the Stefanus Alliance and its work for persecuted Christians in Pakistan. During Advent, all income from church coffee and the Christmas workshop goes to the campaign.",
+          "body": [
+            "NUK’s Advent campaign, Adventsaksjonen, is now under way, and this year it supports Stefanusalliansen (the Stefanus Alliance) and its work for persecuted Christians in Pakistan. Posters and brochures about this year’s campaign can be found at the back of the church.",
+            "During Advent, all income from church coffee goes to the Advent campaign. The Vipps number for church coffee is #19016.",
+            "The income from the Christmas workshop on Saturday 5 December also goes to the Advent campaign."
+          ]
+        }
+      },
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ]
+    },
+    {
+      "sourceKey": "announcement:rorate-masses:2026-12",
+      "title": "Roratemesser i advent",
+      "status": "active",
+      "priority": "normal",
+      "publishedAt": "2026-11-13T14:07:22+01:00",
+      "lastMentionedAt": "2026-12-05T14:24:00+01:00",
+      "appliesUntil": "2026-12-18T07:30:00+01:00",
+      "summary": "Roratemesse med levende lys før morgengry fredag 11. og 18. desember kl. 06.30, med enkel frokost etterpå. Vi trenger en frivillig til frokosten 11. desember.",
+      "body": [
+        "En god tradisjon i Kirken er å ha messe med levende lys før morgengry i adventstiden. Vi vil ha roratemesse fredag 11. desember og fredag 18. desember kl. 06.30.",
+        "Etter messen blir det enkel frokost. Vi trenger en frivillig til å lage frokost 11. desember."
+      ],
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "relatedEventKeys": [
+        "event:rorate-mass:2026-12-11",
+        "event:rorate-mass:2026-12-18"
+      ],
+      "links": [],
+      "translations": {
+        "en": {
+          "title": "Rorate Masses in Advent",
+          "summary": "Rorate Mass by candlelight before dawn on Friday 11 and 18 December at 06:30, with a simple breakfast afterwards. We need a volunteer for the breakfast on 11 December.",
+          "body": [
+            "It is a fine tradition in the Church to celebrate Holy Mass by candlelight before dawn during Advent. We will have a Rorate Mass on Friday 11 December and Friday 18 December at 06:30.",
+            "There will be a simple breakfast after Mass. We need a volunteer to make the breakfast on 11 December."
+          ]
+        }
+      },
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ]
+    },
+    {
+      "sourceKey": "announcement:collection:2026-11-22",
+      "title": "Kollekten 22. november",
+      "status": "resolved",
+      "priority": "normal",
+      "publishedAt": "2026-11-27T15:38:00+01:00",
+      "lastMentionedAt": "2026-11-27T15:38:00+01:00",
+      "appliesUntil": "2026-12-06T23:59:00+01:00",
+      "summary": "Kollekten søndag 22. november ble på kr 3854 til sammen. Tusen takk for alle bidrag!",
+      "body": "Kollekten som ble samlet inn søndag 22. november, var kr 954 i kontanter og kr 2900 i Vipps, totalt kr 3854. Tusen takk for alle bidrag!",
+      "placeKeys": [],
+      "relatedEventKeys": [],
+      "links": [],
+      "translations": {
+        "en": {
+          "title": "The collection on 22 November",
+          "summary": "The collection on Sunday 22 November came to NOK 3,854 in total. Many thanks for all your gifts!",
+          "body": "The collection taken on Sunday 22 November came to NOK 954 in cash and NOK 2,900 via Vipps, NOK 3,854 in total. Many thanks for all your gifts!"
+        }
+      },
+      "sourceBulletinKeys": [
+        "bulletin:2026-11-29"
+      ],
+      "slug": "kollekten-22-november"
+    },
+    {
+      "sourceKey": "announcement:christmas-market-nytorget:2026-12-03",
+      "title": "Julemarked på Nytorget",
+      "status": "resolved",
+      "priority": "normal",
+      "publishedAt": "2026-11-13T14:07:22+01:00",
+      "lastMentionedAt": "2026-11-20T13:58:22+01:00",
+      "appliesUntil": "2026-12-06T23:59:00+01:00",
+      "summary": "Det blir julemarked på Nytorget 3.–6. desember, der noen av våre krybbefigurer blir stilt ut. Kirkesamfunnene kan også ha en stand.",
+      "body": [
+        "Det arrangeres julemarked på Nytorget 3.–6. desember. Til info vil noen av våre krybbefigurer være utstilt der disse dagene.",
+        "Folk fra de ulike kirkesamfunnene kan ha en stand. Ta kontakt med arrangøren for å gjøre dette.",
+        "Informasjon finnes på plakatene bak i kirken."
+      ],
+      "placeKeys": [],
+      "relatedEventKeys": [],
+      "links": [],
+      "translations": {
+        "en": {
+          "title": "Christmas market at Nytorget",
+          "summary": "There will be a Christmas market at Nytorget on 3–6 December, where some of our nativity figures will be on display. The church communities can also have a stall.",
+          "body": [
+            "A Christmas market is being held at Nytorget on 3–6 December. Some of our nativity figures will be on display there during those days.",
+            "People from the various church communities can have a stall. Contact the organiser to arrange this.",
+            "Information can be found on the posters at the back of the church."
+          ]
+        }
+      },
+      "sourceBulletinKeys": [
+        "bulletin:2026-11-15",
+        "bulletin:2026-11-22"
+      ],
+      "slug": "julemarked-pa-nytorget"
+    },
+    {
+      "sourceKey": "announcement:catechesis-course-weekend:2026-11-27",
+      "title": "Kurshelg 27.–29. november",
+      "status": "resolved",
+      "priority": "normal",
+      "publishedAt": "2026-11-20T13:58:22+01:00",
+      "lastMentionedAt": "2026-11-20T13:58:22+01:00",
+      "appliesUntil": "2026-11-29T23:59:00+01:00",
+      "summary": "Del 3 av Gode Hyrde-katekesekurset holdes i St. Barbara 27.–29. november. Velkommen til deltakerne, og takk til alle som hjelper til.",
+      "body": "Helgen 27.–29. november er det del 3 av Gode Hyrde-katekesekurset her i St. Barbara. Hjertelig velkommen til deltakerne, og tusen takk til alle som hjelper med overnatting og med andre deler av kurset.",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "relatedEventKeys": [],
+      "links": [],
+      "translations": {
+        "en": {
+          "title": "Course weekend 27–29 November",
+          "summary": "Part 3 of the Catechesis of the Good Shepherd course takes place at St. Barbara on 27–29 November. Welcome to the participants, and thank you to everyone who is helping.",
+          "body": "On the weekend of 27–29 November, part 3 of the Catechesis of the Good Shepherd course takes place here at St. Barbara. A warm welcome to the participants, and many thanks to everyone who is helping with accommodation and with other parts of the course."
+        }
+      },
+      "sourceBulletinKeys": [
+        "bulletin:2026-11-22"
+      ],
+      "slug": "kurshelg-27-29-november"
+    },
+    {
+      "sourceKey": "announcement:collection:2026-11",
+      "title": "Kollekten i november",
+      "status": "active",
+      "priority": "normal",
+      "publishedAt": "2026-12-05T14:24:00+01:00",
+      "appliesUntil": "2026-12-13T23:59:00+01:00",
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "body": "Kollekten for november: kr 4371 i kontanter og kr 12 800 via Vipps, totalt kr 17 171. Tusen takk for alle bidrag!",
+      "translations": {
+        "en": {
+          "title": "November collection",
+          "body": "November collection: NOK 4,371 in cash and NOK 12,800 via Vipps, NOK 17,171 in total. Thank you for all your contributions!"
+        }
+      }
+    },
+    {
+      "sourceKey": "announcement:christmas-masses:2026",
+      "title": "Messer i juletiden",
+      "slug": "messer-i-juletiden-2026",
+      "status": "active",
+      "priority": "important",
+      "publishedAt": "2026-12-05T14:24:00+01:00",
+      "lastMentionedAt": "2026-12-05T14:24:00+01:00",
+      "appliesUntil": "2027-01-03T18:00:00+01:00",
+      "summary": "Se tidene for jule- og nyttårsmessene i Kongsberg, på Rjukan, i Mo kirke og på Notodden. Polsk messe 26. desember er kl. 13.00.",
+      "body": [
+        "Messene er i St. Barbara kirke i Kongsberg med mindre et annet sted er angitt.",
+        {
+          "listItem": "bullet",
+          "text": "24. desember: kl. 18.00 messe på engelsk, kl. 23.00 midnattsmesse."
+        },
+        {
+          "listItem": "bullet",
+          "text": "25. desember: kl. 11.00 høymesse i Kongsberg, kl. 17.00 julemesse på Rjukan."
+        },
+        {
+          "listItem": "bullet",
+          "text": "26. desember: kl. 12.00 julemesse i Mo kirke, kl. 13.00 messe på polsk i Kongsberg, kl. 16.00 messe på spansk i Kongsberg, kl. 17.00 julemesse på Notodden."
+        },
+        {
+          "listItem": "bullet",
+          "text": "27. desember – Den hellige familie: kl. 11.00 høymesse, kl. 13.00 messe på engelsk."
+        },
+        {
+          "listItem": "bullet",
+          "text": "30. desember: kl. 18.00 messe på engelsk."
+        },
+        {
+          "listItem": "bullet",
+          "text": "31. desember: kl. 18.00 takksigelsesmesse for året som har vært."
+        },
+        {
+          "listItem": "bullet",
+          "text": "1. januar: kl. 11.00 høymesse."
+        },
+        {
+          "listItem": "bullet",
+          "text": "2. januar: kl. 12.00 messe, kl. 18.00 messe på polsk."
+        },
+        {
+          "listItem": "bullet",
+          "text": "3. januar: kl. 11.00 høymesse, kl. 13.00 juletrefest på Raumyr skole, kl. 17.00 messe på Rjukan."
+        }
+      ],
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06"
+      ],
+      "relatedEventKeys": [
+        "event:christmas-mass-en:2026-12-24",
+        "event:midnight-mass:2026-12-24",
+        "event:rjukan-christmas-mass:2026-12-25",
+        "event:notodden-christmas-mass:2026-12-26",
+        "event:rjukan-mass:2027-01-03",
+        "event:christmas-party-raumyr:2027-01-03"
+      ],
+      "relatedMassExceptionKeys": [
+        "mass-exception:kongsberg-friday-nb-2026-12-25",
+        "mass-exception:kongsberg-saturday-nb-2026-12-26",
+        "mass-exception:kongsberg-friday-nb-2027-01-01",
+        "mass-exception:kongsberg-sunday-nb-2027-01-03",
+        "mass-exception:kongsberg-saturday-pl-2026-12-19",
+        "mass-exception:kongsberg-sunday-nb-2026-12-27",
+        "mass-exception:kongsberg-thursday-nb-2026-12-31"
+      ],
+      "translations": {
+        "en": {
+          "title": "Masses during Christmas",
+          "summary": "See the Christmas and New Year Mass times in Kongsberg, Rjukan, Mo Church and Notodden. The Mass in Polish on 26 December is at 13:00.",
+          "body": [
+            "Masses are at St. Barbara Church in Kongsberg unless another location is listed.",
+            {
+              "listItem": "bullet",
+              "text": "24 December: 18:00 Mass in English, 23:00 Midnight Mass."
+            },
+            {
+              "listItem": "bullet",
+              "text": "25 December: 11:00 Sung Mass in Kongsberg, 17:00 Christmas Mass in Rjukan."
+            },
+            {
+              "listItem": "bullet",
+              "text": "26 December: 12:00 Christmas Mass at Mo Church, 13:00 Mass in Polish in Kongsberg, 16:00 Mass in Spanish in Kongsberg, 17:00 Christmas Mass in Notodden."
+            },
+            {
+              "listItem": "bullet",
+              "text": "27 December – The Holy Family: 11:00 Sung Mass, 13:00 Mass in English."
+            },
+            {
+              "listItem": "bullet",
+              "text": "30 December: 18:00 Mass in English."
+            },
+            {
+              "listItem": "bullet",
+              "text": "31 December: 18:00 Mass in thanksgiving for the past year."
+            },
+            {
+              "listItem": "bullet",
+              "text": "1 January: 11:00 Sung Mass."
+            },
+            {
+              "listItem": "bullet",
+              "text": "2 January: 12:00 Mass, 18:00 Mass in Polish."
+            },
+            {
+              "listItem": "bullet",
+              "text": "3 January: 11:00 Sung Mass, 13:00 Christmas party at Raumyr School, 17:00 Mass in Rjukan."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "massTexts": [
+    {
+      "sourceKey": "mass-text:2026-12-06:kongsberg:nb:1100",
+      "title": "2. søndag i advent",
+      "massDate": "2026-12-06",
+      "scheduleKey": "mass-schedule:kongsberg:sunday:nb:1100",
+      "bulletinKey": "bulletin:2026-12-06",
+      "body": [
+        {
+          "style": "h2",
+          "text": "Tenning av adventskransen"
+        },
+        "Nå tenner vi det andre lys, / da kan vi bedre se. / Vi venter på at Gud, vår Far, / vil gi sin Sønn hit ned.",
+        {
+          "style": "h2",
+          "text": "1. lesning – Jes 40, 1–5. 9–11"
+        },
+        "Trøst, ja, trøst mitt folk! sier deres Gud. Tal vennlig til Jerusalem, og rop ut til henne at hennes strid er endt og hennes skyld betalt, at hun har fått fra Herrens hånd dobbelt for alle sine synder.",
+        "Hør, det er en som roper i ødemarken: Rydd vei for Herren, legg en kongsvei for vår Gud rett igjennom ørkenen! Hver dal skal heves, hvert fjell, hver haug skal jevnes. Bakket land skal bli til slette og kollene til flat mark. Herrens herlighet skal åpenbares, alle mennesker skal se det. Dette er ordet fra Herrens munn.",
+        "Stig opp på et høyt fjell, du Sions gledesbud! Rop høyt med kraftig røst, Jerusalems gledesbud! Rop høyt, og vær ikke redd! Si til byene i Juda: «Se, der er deres Gud!» Se, Herren din Gud kommer, full av kraft, hans arm gir ham herrevelde. De han fikk som lønn, er med ham, de han vant, går foran ham. Som hyrden skal han gjete sin hjord og samle lammene i sine armer. Han skal bære dem ved barmen og lede deres mødre varsomt.",
+        {
+          "style": "h2",
+          "text": "Responsoriesalme"
+        },
+        {
+          "type": "refrain",
+          "text": "La oss få kjenne din miskunn, Herre. Gi du oss din frelse"
+        },
+        {
+          "style": "h2",
+          "text": "2. lesning – 2 Pet 3, 8–14"
+        },
+        "Det er en ting dere ikke må tape av syne, kjæreste venner: Nemlig at én dag er for Herren som tusen år, og tusen år som én dag. Det er ikke slik at Herren er sent ute med oppfyllelsen av løftet, som enkelte mener; nei, men han er tålmodig med dere, ettersom han ikke vil at noen skal gå fortapt, men at tvert imot alle skal komme til omvendelse.",
+        "Men den kommer, Herrens dag, den kommer som en tyv! Den dagen skal himlene forgå i en rasende storm, elementene skal oppløses i et flammehav, og jorden og alle dens verk skal ligge åpne.",
+        "Og siden hele universet på denne måten skal gå i oppløsning, hvordan burde dere ikke da leve, hva for et hellig og fromt liv burde dere ikke føre, i ivrig forventning om Guds dag og i arbeide på å fremskynde dens komme – den dag da himlene forgår i brann og elementene smelter i et flammehav. Og så skal vi se frem til hva han har lovet: nye himler og en ny jord, hvor rettferdighet skal bo.",
+        "Derfor, kjæreste venner, siden dere har dette å se frem til: Legg vinn på å leve i hans fred, la ham finne dere uten plett og lyte!",
+        {
+          "style": "h2",
+          "text": "Evangelievers"
+        },
+        {
+          "type": "acclamation",
+          "response": "Allelúia.",
+          "lines": [
+            "Gjør veien klar for Herren, jevn stiene ut for ham.",
+            "Alt som lever skal få se Guds frelse"
+          ]
+        },
+        {
+          "style": "h2",
+          "text": "Evangelium – Mark 1, 1–8"
+        },
+        "Her begynner Evangeliet om Jesus Kristus, Guds sønn.",
+        "Som det står skrevet hos profeten Jesaja: «Se, jeg sender mitt sendebud foran deg, for å rydde den vei du skal gå. En røst roper i ødemarken: Gjør veien klar for Herren, jevn stiene ut for ham!» – slik stod Johannes Døperen frem i ødemarken og forkynte at folket skulle omvende seg og la seg døpe, for å få tilgivelse for sine synder.",
+        "Da drog hele Judea og alt folket i Jerusalem ut til ham, bekjente sine synder og lot seg døpe i Jordan.",
+        "Johannes gikk kledd i en kutte av kamelhår, med et lærbelte om livet; han levde av gresshopper og vill honning. Han forkynte: «Etter meg kommer en som er mektigere enn jeg, – en som jeg ikke engang er verdig til å bøye meg og knytte opp sandalremmen for. Jeg har døpt dere med vann, men han skal døpe dere i Hellig Ånd.»"
+      ]
+    }
+  ]
+}
