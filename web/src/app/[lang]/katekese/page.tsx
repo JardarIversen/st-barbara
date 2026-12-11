@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { toPlainText } from "next-sanity";
 import { catechesisLinks } from "@/lib/catechesis-links";
+import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import ContentLanguage from "@/components/content-language";
 import PortableContent from "@/components/portable-content";
@@ -57,7 +58,7 @@ export default async function KatekesePage() {
                 <a key={form.key} href={form.href}
                   target={form.blank ? "_blank" : undefined}
                   rel={form.blank ? "noopener noreferrer" : undefined}
-                  className={buttonVariants({ variant: "outline", className: "h-auto min-h-control-lg max-w-full whitespace-normal py-2" })}>
+                  className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-control-lg max-w-full whitespace-normal py-2")}>
                   <ContentLanguage original={originalBody}>{form.label}</ContentLanguage>
                 </a>
               ))}
