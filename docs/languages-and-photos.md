@@ -66,3 +66,7 @@ Originalene er bevart lokalt i `.local/image-originals/` (ikke i git). Webfilene
 
 
 Lokalt må nettadressen være tillatt som Sanity Live-origin for at automatisk oppdatering skal fungere. Kontroller tillatte domener og live-oppdatering ved endringer i hostingoppsettet.
+
+### Bilder inne i teksten
+
+I Sanity: Sett markøren mellom avsnittene i **Innhold**, velg **Bilder med bildetekst**, legg til bildene i leserekkefølge og skriv alternativ tekst for hvert bilde. Figuren har én felles bildetekst. Velg «Vis to og to på brede skjermer» bare når bildene hører sammen side om side. På mobil stables de uten beskjæring. I engelsk brødtekst brukes de samme bildeobjektene med oversatte tekster. Dette er riktekst i Studio, ikke `imagePath` for hovedbildet i søndagsbladimporten.

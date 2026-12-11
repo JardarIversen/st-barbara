@@ -1,7 +1,9 @@
+import TextFigure from "./text-figure";
 import { PortableText, type PortableTextComponents } from "next-sanity";
 import type { PortableTextBlock } from "next-sanity";
 
 const components: PortableTextComponents = {
+  types: { textFigure: ({ value }) => <TextFigure value={value} /> },
   block: {
     acclamation: ({ children }) => (
       <p className="text-center leading-relaxed text-foreground/80">

@@ -1,5 +1,6 @@
 import {actionLink} from './objects/actionLink'
 import {bulletinRevision} from './objects/bulletinRevision'
+import {textFigure} from './objects/textFigure'
 import {richText} from './objects/richText'
 import {announcement} from './documents/announcement'
 import {article} from './documents/article'
@@ -16,6 +17,7 @@ export const schemaTypes = [
   actionLink,
   bulletinRevision,
   richText,
+  textFigure,
   translatedCopy,
   catechesisProgram,
   catechesisGroup,

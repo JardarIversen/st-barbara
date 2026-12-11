@@ -43,5 +43,6 @@ export const richText = defineType({
         ],
       },
     }),
+    defineArrayMember({type: 'textFigure'}),
   ],
 })

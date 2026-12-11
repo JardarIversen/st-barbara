@@ -11,8 +11,14 @@ import { patchChangesDocument } from '../../studio-st.-barbara-church/scripts/li
 
 // Render the actual website component, including its custom acclamation style.
 const hook = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    // The Node harness does not run Next’s image optimizer; preserve its semantic img props.
+    if (specifier === 'next/image') return {url: new URL('./figure-image.test-helper.mjs', import.meta.url).href, shortCircuit: true};
+    const aliases = { './text-figure': './text-figure.tsx', '@/sanity/image': '../sanity/image.ts' };
+    return nextResolve(aliases[specifier] ?? specifier, context);
+  },
   load(url, context, nextLoad) {
-    if (!url.endsWith('/components/portable-content.tsx')) return nextLoad(url, context);
+    if (!/\/components\/(portable-content|text-figure)\.tsx$/.test(url)) return nextLoad(url, context);
     const { outputText } = ts.transpileModule(fs.readFileSync(new URL(url), 'utf8'), {
       compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext },
     });
@@ -94,4 +100,15 @@ test('current bulletin and example use structured psalm and gospel text without 
     assert.match(html, /text-center/);
   }
   assert.equal(massTextFormattingWarnings({ massTexts: [{ sourceKey: 'legacy', body: ['℟ Omkved. Vers. ℟'] }] }).length, 1);
+});
+
+
+test('a figure preserves the image order and shares one caption inside the text', () => {
+  const image = (key, alt) => ({ _type: 'image', _key: key, asset: { _ref: 'image-abc123-600x400-jpg' }, alt });
+  const value = [ ...toPortableText(['Before'], 'before'),
+    { _type: 'textFigure', _key: 'fig', images: [image('one', 'First view'), image('two', 'Second view')], paired: true, caption: 'Both views' },
+    ...toPortableText(['After'], 'after') ];
+  const html = renderToStaticMarkup(createElement(PortableContent, {value}));
+  assert.match(html, /Before.*<figure.*alt="First view".*alt="Second view".*<figcaption[^>]*>Both views<\/figcaption>.*After/s);
+  assert.equal((html.match(/<img /g) ?? []).length, 2);
 });
