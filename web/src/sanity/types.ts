@@ -102,7 +102,6 @@ export type CalendarData = {
 };
 
 export type Announcement = {
-  hasDetailPage?: boolean;
   originalFields?: string[];
   _id: string;
   sourceKey?: string;

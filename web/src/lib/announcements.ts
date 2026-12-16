@@ -1,5 +1,25 @@
 import type { Announcement } from "@/sanity/types";
 
+export const MAX_TEASER_LENGTH = 160;
+
+// Show a complete short paragraph when an older notice has no editorial summary.
+// Neither generating nor shortening a teaser changes the text on the detail page.
+export function announcementTeaser(item: Pick<Announcement, "summary" | "body">) {
+  const field = item.summary?.trim() ? "summary" : "body";
+  const value = field === "summary" ? item.summary : item.body?.flatMap((block) =>
+    "children" in block
+      ? [(block.children as Array<{ text?: string }>).map((span) => span.text ?? "").join("").trim()]
+      : [],
+  ).find(Boolean);
+  const text = (value ?? "").replace(/\s+/gu, " ").trim();
+  const chars = Array.from(text);
+  if (chars.length <= MAX_TEASER_LENGTH) return { text, field };
+  const prefix = chars.slice(0, MAX_TEASER_LENGTH - 1).join("");
+  const wholeWords = /\s/u.test(chars[MAX_TEASER_LENGTH - 1])
+    ? prefix : prefix.replace(/\s+\S*$/u, "");
+  return { text: wholeWords.trimEnd() + "…", field };
+}
+
 export function rankAnnouncements(items: Announcement[], now = new Date()) {
   const nowMs = now.getTime();
 

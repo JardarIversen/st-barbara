@@ -150,7 +150,6 @@ export const ACTIVE_ANNOUNCEMENTS_QUERY = defineQuery(/* groq */ `
     title,
     "slug": slug.current,
     status,
-    "hasDetailPage": _type == "announcement" && count(relatedEvents) > 0,
     priority,
     publishedAt,
     lastMentionedAt,

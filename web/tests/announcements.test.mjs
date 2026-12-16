@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { rankAnnouncements } from "../src/lib/announcements.ts";
+import { rankAnnouncements, announcementTeaser } from "../src/lib/announcements.ts";
 
 const now = new Date("2026-11-10T12:00:00Z");
 const notice = (fields) => ({
@@ -41,4 +41,21 @@ test("priority set by the editor outranks recency", () => {
     now,
   );
   assert.equal(ranked[0].title, "urgent");
+});
+
+test("cards use the summary, not the article or its Polish parallel text", () => {
+  const body = [{ children: [{text: "Long article"}] }, {children: [{text: "Po polsku"}]}];
+  assert.deepEqual(announcementTeaser({summary: "  Pick up\n wafers. ", body}), {text: "Pick up wafers.", field: "summary"});
+  assert.deepEqual(announcementTeaser({body}), {text: "Long article", field: "body"});
+  assert.equal(announcementTeaser({body: []}).text, "");
+});
+
+test("the 160-character limit includes the ellipsis and does not cut ordinary words", () => {
+  const teaser = (summary) => announcementTeaser({summary, body: []}).text;
+  assert.equal(teaser("a".repeat(160)), "a".repeat(160));
+  assert.equal(teaser("x".repeat(156) + " next word"), "x".repeat(156) + "…");
+  assert.equal(teaser("x".repeat(159) + " next word"), "x".repeat(159) + "…");
+  assert.equal(teaser("😀".repeat(161)), "😀".repeat(159) + "…");
+  const body = [{ children: [{text: "abc ".repeat(100)}] }];
+  assert.ok(Array.from(announcementTeaser({body}).text).length <= 160);
 });

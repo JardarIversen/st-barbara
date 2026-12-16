@@ -126,7 +126,7 @@ export const event = defineType({
       description: 'Korttekst til tidslinje og oversikter.',
       type: 'text',
       rows: 3,
-      validation: (rule) => rule.max(280).warning('Hold kortteksten under 280 tegn.'),
+      validation: (rule) => rule.max(160).warning('I kunngjøringslisten vises høyst 160 tegn. Legg resten i brødteksten.'),
     }),
     defineField({
       name: 'body',

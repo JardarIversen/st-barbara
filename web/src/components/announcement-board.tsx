@@ -3,26 +3,9 @@
 import { useTranslations } from "@/i18n/client";
 import Link from "@/i18n/link";
 
+import { announcementTeaser } from "@/lib/announcements";
 import ContentLanguage from "./content-language";
 import type { Announcement } from "@/sanity/types";
-
-function announcementText(item: Announcement) {
-  // Events have their own detail page; never flatten their programme into a teaser.
-  if (item.eventSlug || item.hasDetailPage) return item.summary || "";
-  const body = item.body
-    .flatMap((block) =>
-      "children" in block
-        ? (block.children as Array<{ text?: string }>).map(
-            (child) => child.text ?? "",
-          )
-        : [],
-    )
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  return body || item.summary || "";
-}
 
 export default function AnnouncementBoard({
   items,
@@ -56,7 +39,7 @@ export default function AnnouncementBoard({
       }
     >
       {visibleItems.map((item) => {
-        const text = announcementText(item);
+        const { text, field } = announcementTeaser(item);
 
         return (
           <article
@@ -72,11 +55,11 @@ export default function AnnouncementBoard({
                 original={item.originalFields?.includes("title")}
               >
                 {item.eventSlug ? (
-                  <Link href={`/messetider/${item.eventSlug}`} className="underline-offset-4 hover:underline">
+                  <Link href={`/messetider/${item.eventSlug}`} className="underline decoration-border underline-offset-4 hover:decoration-current">
                     {item.title}
                   </Link>
-                ) : item.hasDetailPage ? (
-                  <Link href={`/kunngjoringer/${item.slug}`} className="underline-offset-4 hover:underline">
+                ) : item.slug ? (
+                  <Link href={`/kunngjoringer/${item.slug}`} className="underline decoration-border underline-offset-4 hover:decoration-current">
                     {item.title}
                   </Link>
                 ) : item.title}
@@ -91,9 +74,7 @@ export default function AnnouncementBoard({
             {text && (
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 <ContentLanguage
-                  original={item.originalFields?.includes(
-                    item.eventSlug || item.hasDetailPage || !item.body?.length ? "summary" : "body",
-                  )}
+                  original={item.originalFields?.includes(field)}
                 >
                   {text}
                 </ContentLanguage>
