@@ -6,7 +6,6 @@ import { buttonVariants } from "@/components/ui/button";
 import AnnouncementBoard from "@/components/announcement-board";
 import ArticleCard from "@/components/article-card";
 import AgendaList, { LanguageBadge } from "@/components/agenda-list";
-import { CalendarChanges } from "@/components/mass-times";
 import PlaceText from "@/components/place-text";
 import JsonLd from "@/components/json-ld";
 import {
@@ -14,7 +13,6 @@ import {
   comingSunday,
   buildCalendarItems,
   formatArticleDate,
-  isCalendarChange,
   formatCalendarDate,
   formatCalendarTime,
   placeFilterKey,
@@ -67,9 +65,6 @@ const SACRAMENTS = [
   },
 ];
 
-/** Changes this close get a box of their own; later ones wait in «Senere». */
-const URGENT_CHANGE_DAYS = 14;
-
 export default async function Home() {
   const { locale, t } = await getTranslations();
   await connection();
@@ -98,14 +93,6 @@ export default async function Home() {
     upcoming
       .filter((item) => item.dateKey > sunday && !item.routine)
       .slice(0, 5),
-  );
-  // Only urgent changes get the box; later ones are listed under «Senere».
-  const changes = toCalendarListItems(
-    upcoming.filter(
-      (item) =>
-        isCalendarChange(item) &&
-        item.dateKey <= addDays(today, URGENT_CHANGE_DAYS),
-    ),
   );
   const nextKongsbergMass = allItems.find(
     (item) =>
@@ -277,12 +264,6 @@ export default async function Home() {
           <h2 className="font-display text-4xl font-medium text-foreground">
             {t("Denne uken")}
           </h2>
-          <CalendarChanges
-            items={changes}
-            today={today}
-            hideWhenEmpty
-            className="mt-7"
-          />
           <div className="mt-7">
             <AgendaList
               items={calendarItems}
