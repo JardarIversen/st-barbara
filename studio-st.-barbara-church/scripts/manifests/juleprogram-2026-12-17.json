@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "sourceDocument": {
+    "description": "Oppdatert juleprogram fra p. Trym 17. desember 2026 kl. 16.54. E-posten presiserer at kveldsmesse 29. desember feires på norsk. Programarket er lenket som PDF."
+  },
+  "events": [
+    {
+      "sourceKey": "event:orthodox-christmas-service:2026-12-28",
+      "title": "Ortodoks julegudstjeneste på ukrainsk",
+      "eventType": "other",
+      "status": "scheduled",
+      "startsAt": "2026-12-28T16:00:00+01:00",
+      "language": "uk",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "body": [
+        "Mandag 28. desember kl. 16.00 feires ortodoks julegudstjeneste på ukrainsk i St. Barbara kirke i Kongsberg."
+      ],
+      "translations": {
+        "en": {
+          "title": "Orthodox Christmas service in Ukrainian",
+          "body": [
+            "An Orthodox Christmas service will be held in Ukrainian on Monday 28 December at 16:00 at St. Barbara Church in Kongsberg."
+          ]
+        }
+      }
+    },
+    {
+      "sourceKey": "event:evening-mass:2026-12-29",
+      "title": "Kveldsmesse på norsk",
+      "eventType": "mass",
+      "status": "scheduled",
+      "startsAt": "2026-12-29T18:00:00+01:00",
+      "language": "nb",
+      "placeKeys": [
+        "place:kongsberg-st-barbara"
+      ],
+      "body": [
+        "Tirsdag 29. desember kl. 18.00 feires kveldsmesse på norsk i St. Barbara kirke i Kongsberg."
+      ],
+      "translations": {
+        "en": {
+          "title": "Evening Mass in Norwegian",
+          "body": [
+            "Evening Mass will be celebrated in Norwegian on Tuesday 29 December at 18:00 at St. Barbara Church in Kongsberg."
+          ]
+        }
+      }
+    }
+  ],
+  "announcements": [
+    {
+      "sourceKey": "announcement:christmas-masses:2026",
+      "title": "Messer i juletiden",
+      "slug": "messer-i-juletiden-2026",
+      "status": "active",
+      "priority": "important",
+      "publishedAt": "2026-12-05T14:24:00+01:00",
+      "lastMentionedAt": "2026-12-17T16:54:00+01:00",
+      "appliesUntil": "2027-01-03T18:00:00+01:00",
+      "summary": "Messene på Mo og på polsk i Kongsberg er flyttet fra 19. til 26. desember. Se hele juleprogrammet her.",
+      "body": [
+        "Messene er i St. Barbara kirke i Kongsberg med mindre et annet sted er angitt.",
+        {
+          "listItem": "bullet",
+          "text": "24. desember: kl. 18.00 messe på engelsk, kl. 23.00 midnattsmesse."
+        },
+        {
+          "listItem": "bullet",
+          "text": "25. desember: kl. 11.00 høymesse i Kongsberg, kl. 17.00 julemesse på Rjukan."
+        },
+        {
+          "listItem": "bullet",
+          "text": "26. desember: kl. 12.00 julemesse i Mo kirke, kl. 13.00 messe på polsk i Kongsberg, kl. 16.00 messe på spansk i Kongsberg, kl. 17.00 julemesse på Notodden."
+        },
+        {
+          "listItem": "bullet",
+          "text": "27. desember – Den hellige familie: kl. 11.00 høymesse, kl. 13.00 messe på engelsk."
+        },
+        {
+          "listItem": "bullet",
+          "text": "28. desember: kl. 16.00 ortodoks julegudstjeneste på ukrainsk."
+        },
+        {
+          "listItem": "bullet",
+          "text": "29. desember: kl. 18.00 kveldsmesse på norsk."
+        },
+        {
+          "listItem": "bullet",
+          "text": "30. desember: kl. 18.00 messe på engelsk."
+        },
+        {
+          "listItem": "bullet",
+          "text": "31. desember: kl. 18.00 takksigelsesmesse for året som har vært."
+        },
+        {
+          "listItem": "bullet",
+          "text": "1. januar: kl. 11.00 høymesse."
+        },
+        {
+          "listItem": "bullet",
+          "text": "2. januar: kl. 12.00 messe, kl. 18.00 messe på polsk."
+        },
+        {
+          "listItem": "bullet",
+          "text": "3. januar: kl. 11.00 høymesse, kl. 13.00 juletrefest på Raumyr skole, kl. 17.00 messe på Rjukan."
+        }
+      ],
+      "sourceBulletinKeys": [
+        "bulletin:2026-12-06",
+        "bulletin:2026-12-13"
+      ],
+      "relatedEventKeys": [
+        "event:christmas-mass-en:2026-12-24",
+        "event:midnight-mass:2026-12-24",
+        "event:rjukan-christmas-mass:2026-12-25",
+        "event:notodden-christmas-mass:2026-12-26",
+        "event:rjukan-mass:2027-01-03",
+        "event:christmas-party-raumyr:2027-01-03",
+        "event:orthodox-christmas-service:2026-12-28",
+        "event:evening-mass:2026-12-29"
+      ],
+      "relatedMassExceptionKeys": [
+        "mass-exception:kongsberg-friday-nb-2026-12-25",
+        "mass-exception:kongsberg-saturday-nb-2026-12-26",
+        "mass-exception:kongsberg-friday-nb-2027-01-01",
+        "mass-exception:kongsberg-sunday-nb-2027-01-03",
+        "mass-exception:kongsberg-saturday-pl-2026-12-19",
+        "mass-exception:kongsberg-sunday-nb-2026-12-27",
+        "mass-exception:kongsberg-thursday-nb-2026-12-31",
+        "mass-exception:mo-before-third-sunday-nb-2026-12-19"
+      ],
+      "translations": {
+        "en": {
+          "title": "Masses during Christmas",
+          "summary": "The Mass in Mo and the Polish Mass in Kongsberg have moved from 19 to 26 December. See the full Christmas programme.",
+          "body": [
+            "Masses are at St. Barbara Church in Kongsberg unless another location is listed.",
+            {
+              "listItem": "bullet",
+              "text": "24 December: 18:00 Mass in English, 23:00 Midnight Mass."
+            },
+            {
+              "listItem": "bullet",
+              "text": "25 December: 11:00 Sung Mass in Kongsberg, 17:00 Christmas Mass in Rjukan."
+            },
+            {
+              "listItem": "bullet",
+              "text": "26 December: 12:00 Christmas Mass at Mo Church, 13:00 Mass in Polish in Kongsberg, 16:00 Mass in Spanish in Kongsberg, 17:00 Christmas Mass in Notodden."
+            },
+            {
+              "listItem": "bullet",
+              "text": "27 December – The Holy Family: 11:00 Sung Mass, 13:00 Mass in English."
+            },
+            {
+              "listItem": "bullet",
+              "text": "28 December: 16:00 Orthodox Christmas service in Ukrainian."
+            },
+            {
+              "listItem": "bullet",
+              "text": "29 December: 18:00 evening Mass in Norwegian."
+            },
+            {
+              "listItem": "bullet",
+              "text": "30 December: 18:00 Mass in English."
+            },
+            {
+              "listItem": "bullet",
+              "text": "31 December: 18:00 Mass in thanksgiving for the past year."
+            },
+            {
+              "listItem": "bullet",
+              "text": "1 January: 11:00 Sung Mass."
+            },
+            {
+              "listItem": "bullet",
+              "text": "2 January: 12:00 Mass, 18:00 Mass in Polish."
+            },
+            {
+              "listItem": "bullet",
+              "text": "3 January: 11:00 Sung Mass, 13:00 Christmas party at Raumyr School, 17:00 Mass in Rjukan."
+            }
+          ],
+          "links": [
+            {
+              "label": "Download the Christmas programme (PDF)",
+              "url": "https://cdn.sanity.io/files/2jd536j2/production/443f1ed217aa1b39b314d2bccba069e8a780b69c.pdf"
+            }
+          ]
+        }
+      },
+      "links": [
+        {
+          "label": "Last ned juleprogrammet (PDF)",
+          "url": "https://cdn.sanity.io/files/2jd536j2/production/443f1ed217aa1b39b314d2bccba069e8a780b69c.pdf"
+        }
+      ]
+    }
+  ]
+}
