@@ -591,6 +591,79 @@ export function calendarTitle(item: CalendarListItem) {
   return title.charAt(0).toUpperCase() + title.slice(1);
 }
 
+const titleLanguages = new Map([
+  ["norsk", "nb"],
+  ["norwegian", "nb"],
+  ["engelsk", "en"],
+  ["english", "en"],
+  ["polsk", "pl"],
+  ["polish", "pl"],
+  ["ukrainsk", "uk"],
+  ["ukrainian", "uk"],
+  ["spansk", "es"],
+  ["spanish", "es"],
+]);
+
+/** Display fields for «Senere» only. Never write an assumed language back to the calendar. */
+export function laterAgendaFields(item: CalendarListItem) {
+  let title = calendarTitle(item);
+  const venues = item.places.map(({ name, locality }) => ({
+    name,
+    locality:
+      locality && !name.toLowerCase().includes(locality.toLowerCase())
+        ? locality
+        : undefined,
+  }));
+  // Sometimes only the title names a venue. Do not infer a church from a town.
+  if (!venues.length) {
+    const named = title.match(/^(.+) (?:på|at) (.+ (?:skole|school))$/iu);
+    if (named) {
+      title = named[1];
+      venues.push({ name: named[2], locality: undefined });
+    }
+  }
+  for (const { name, locality } of item.places) {
+    for (const label of [locality, name]) {
+      if (!label) continue;
+      for (const prep of [" på ", " i ", " in ", " at "]) {
+        const suffix = prep + label;
+        if (title.toLowerCase().endsWith(suffix.toLowerCase()))
+          title = title.slice(0, -suffix.length);
+      }
+    }
+  }
+  // calendarTitle already removes language prefixes from Mass titles.
+  const mass = item.eventType === "mass";
+  const prefix = mass
+    ? titleLanguages.get(item.title.split(" ")[0].toLowerCase())
+    : undefined;
+  const suffix = title.match(/ (?:på|in) (\p{L}+)$/iu);
+  const explicit = suffix && titleLanguages.get(suffix[1].toLowerCase());
+  const language =
+    item.language || explicit || prefix || (mass ? "nb" : undefined);
+  if (suffix && explicit && language === explicit)
+    title = title.slice(0, suffix.index);
+  return { title, venues, language };
+}
+
+/** Leave short, complete notices alone, including two-sentence ones. */
+export function shortAgendaMessage(text: string) {
+  if (text.length <= 120) return text;
+  // Keep common abbreviations and times together, e.g. «kl. 18.00».
+  const candidates = text.matchAll(/[.!?](?=\s+\p{Lu})/gu);
+  for (const match of candidates) {
+    const end = match.index + 1;
+    if (end > 120) break;
+    const first = text.slice(0, end);
+    if (end >= 22 && !/\b(?:kl|st|nr|ca|bl\.a|f\.eks|dr|fr)\.$/iu.test(first))
+      return first;
+  }
+  // A long sentence still breaks at a word, without changing the original.
+  const lead = text.slice(0, 109);
+  const space = lead.lastIndexOf(" ");
+  return (space > 55 ? lead.slice(0, space) : lead).trimEnd() + "…";
+}
+
 export function calendarDayGroups(items: CalendarListItem[], from?: string) {
   const groups = new Map<string, CalendarListItem[]>();
   for (const item of items) {

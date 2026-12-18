@@ -1,0 +1,203 @@
+.list {
+  --line: color-mix(in srgb, var(--border) 74%, transparent);
+  --change: 6.6rem;
+  --place: 25%;
+  --language: 5.65rem;
+  --notice: 9.45rem;
+  color: var(--foreground);
+  font-size: 0.835rem;
+  line-height: 1.38rem;
+  border-bottom: 1px solid var(--border);
+}
+.list[data-locale="en"] {
+  --notice: 11rem;
+  --language: 6rem;
+  --change: 8.05rem;
+}
+.group h3 {
+  font-size: 0.845rem;
+  line-height: 1.4rem;
+  font-weight: 600;
+  background: var(--muted);
+  border-block: 1px solid var(--line);
+  padding: 0.31rem 0.58rem;
+}
+.group[data-sunday] h3 {
+  color: var(--primary);
+}
+.group li {
+  display: grid;
+  grid-template-columns:
+    3.15rem minmax(0, 1fr) var(--change) var(--place) var(--language)
+    var(--notice);
+  gap: 0.12rem 0.72rem;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+  padding: 0.58rem;
+  position: relative;
+}
+.group li + li {
+  border-top: 1px solid var(--line);
+}
+.group li:has(a:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.time {
+  color: var(--primary);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.title {
+  font-size: 0.95rem;
+  font-weight: 540;
+  width: fit-content;
+  max-width: 100%;
+  text-decoration: none;
+}
+/* Keep the existing whole-row link; the notice and note controls are separate. */
+.title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.notice,
+.note {
+  position: relative;
+  z-index: 1;
+}
+.pair {
+  display: inline-flex;
+  gap: 0.34rem;
+  align-items: baseline;
+  max-width: 100%;
+  color: var(--muted-foreground);
+}
+.pair svg {
+  width: 0.86rem;
+  height: 0.86rem;
+  stroke-width: 1.65;
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0.26rem;
+  color: var(--muted-foreground);
+}
+.change {
+  grid-column: 3;
+  font-weight: 500;
+}
+.facts {
+  display: contents;
+}
+.place {
+  grid-column: 4;
+  color: var(--foreground);
+}
+.venue {
+  display: block;
+}
+.town {
+  color: var(--muted-foreground);
+}
+.language {
+  grid-column: 5;
+}
+.notices {
+  grid-column: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.notice span {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 3px;
+}
+.list a:is(:hover, :focus-visible) {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.note {
+  min-width: 0;
+  color: var(--muted-foreground);
+  grid-column: 2/-1;
+  grid-row: 2;
+  width: 100%;
+}
+.group [data-cancelled] :is(.time, .title) {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+.group [data-alert] :is(.change, .change svg) {
+  color: var(--destructive);
+  font-weight: 600;
+}
+@media (max-width: 1010px) and (min-width: 881px) {
+  .group li {
+    column-gap: 0.42rem;
+    padding-inline: 0.3rem;
+  }
+  .list {
+    --place: 23%;
+  }
+}
+@media (max-width: 880px) {
+  .group h3 {
+    padding: 0.41rem 0.48rem;
+  }
+  .group li {
+    grid-template-columns: 3.05rem minmax(0, 1fr) auto;
+    gap: 0.21rem 0.55rem;
+    padding: 0.57rem 0.48rem;
+  }
+  .change {
+    min-width: 5.25rem;
+    max-width: 7.5rem;
+  }
+  .facts {
+    display: flex;
+    grid-column: 1/-1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.14rem 0.42rem;
+  }
+  .language {
+    margin-inline-start: auto;
+    min-width: 5.25rem;
+  }
+  .place {
+    color: var(--muted-foreground);
+  }
+  .notices,
+  .note {
+    grid-column: 1/-1;
+    grid-row: auto;
+  }
+  .notice {
+    min-height: 24px;
+  }
+}
+.group li:not(:has(.change)) .title {
+  grid-column: 2/4;
+}
+@media (max-width: 349px) {
+  .language {
+    margin-inline-start: 0;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 384px) {
+  .list[data-locale="en"] .language {
+    margin-inline-start: 0;
+    flex-basis: 100%;
+  }
+}
+
+.note p {
+  overflow-wrap: anywhere;
+}
+.finish {
+  display: inline-block;
+  max-width: 100%;
+}

@@ -22,6 +22,7 @@ import {
   type ScheduleOverviewRow,
 } from "@/lib/calendar";
 import AgendaList, { LanguageBadge, StatusBadge } from "./agenda-list";
+import LaterAgenda from "./later-agenda";
 import ContentLanguage from "./content-language";
 import { cameBackRecently } from "./navigation-history";
 import PlaceFilter, { STICKY_TOOLBAR } from "./place-filter";
@@ -123,12 +124,7 @@ export default function MassTimes({
       </div>
       <NextMasses items={placeItems} today={today} place={place} />
       <ThisWeek items={placeItems} today={today} place={placeLabel} />
-      <Later
-        items={placeItems}
-        today={today}
-        place={placeLabel}
-        calendarHref={calendarHref}
-      />
+      <Later items={placeItems} today={today} calendarHref={calendarHref} />
       <section
         id="faste-messetider"
         aria-labelledby="faste-messetider-heading"
@@ -462,12 +458,10 @@ function ThisWeek({
 function Later({
   items,
   today,
-  place,
   calendarHref,
 }: {
   items: CalendarListItem[];
   today: string;
-  place?: string;
   calendarHref: string;
 }) {
   const { t } = useTranslations();
@@ -490,7 +484,7 @@ function Later({
         )}
       </p>
       {special.length ? (
-        <AgendaList items={special} today={today} place={place} compact />
+        <LaterAgenda items={special} />
       ) : (
         <p className="border-t border-border pt-4 text-sm text-muted-foreground">
           {t("Ikke noe spesielt de neste ukene. Messene går som vanlig.")}
