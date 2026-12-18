@@ -471,7 +471,7 @@ function Later({
     (item) => item.dateKey >= from && item.dateKey <= until && !item.routine,
   );
   return (
-    <section aria-labelledby="later" className="mt-16">
+    <section aria-labelledby="later" className="mt-16 [&_h2]:scroll-mt-36">
       <SectionHeading
         id="later"
         aside={t("Arrangementer, høytider og endringer")}
