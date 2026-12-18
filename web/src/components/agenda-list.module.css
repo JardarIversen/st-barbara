@@ -1,4 +1,5 @@
 .list {
+  container: agenda / inline-size;
   --line: color-mix(in srgb, var(--border) 74%, transparent);
   --change: 6.6rem;
   --place: 25%;
@@ -101,6 +102,10 @@
 }
 .language {
   grid-column: 5;
+  font-family: var(--font-sans);
+  font-size: 0.835rem;
+  line-height: 1.38rem;
+  font-weight: 400;
 }
 .notices {
   grid-column: 6;
@@ -129,20 +134,56 @@
   color: var(--muted-foreground);
   text-decoration: line-through;
 }
-.group [data-alert] :is(.change, .change svg) {
+.change[data-alert],
+.change[data-alert] svg {
   color: var(--destructive);
   font-weight: 600;
 }
-@media (max-width: 1010px) and (min-width: 881px) {
+.summary {
+  margin-top: 0.75rem;
+  border-bottom: 0;
+}
+.when {
+  display: contents;
+  color: var(--muted-foreground);
+}
+.when > span:first-child {
+  grid-column: 1/-1;
+}
+@container agenda (width > 840px) {
+  .summary li {
+    grid-template-columns: 10rem minmax(0, 1fr) var(--change) 28% var(--language);
+  }
+  .when {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+}
+@container agenda (840px < width <= 970px) {
   .group li {
     column-gap: 0.42rem;
     padding-inline: 0.3rem;
   }
-  .list {
+  .group {
     --place: 23%;
   }
 }
-@media (max-width: 880px) {
+/* The homepage shares its width with the announcement board. Keep the
+   facts aligned, but put a linked notice below the title in this range. */
+@container agenda (570px < width <= 840px) {
+  .group li {
+    grid-template-columns: 3.15rem minmax(0, 1fr) var(--change) 32%
+      var(--language);
+    column-gap: 0.45rem;
+  }
+  .notices,
+  .note {
+    grid-column: 2/-1;
+    grid-row: auto;
+  }
+}
+@container agenda (width <= 570px) {
   .group h3 {
     padding: 0.41rem 0.48rem;
   }
@@ -181,13 +222,13 @@
 .group li:not(:has(.change)) .title {
   grid-column: 2/4;
 }
-@media (max-width: 349px) {
+@container agenda (width < 310px) {
   .language {
     margin-inline-start: 0;
     flex-basis: 100%;
   }
 }
-@media (max-width: 384px) {
+@container agenda (width < 345px) {
   .list[data-locale="en"] .language {
     margin-inline-start: 0;
     flex-basis: 100%;

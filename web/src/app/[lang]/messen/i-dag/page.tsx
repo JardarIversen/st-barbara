@@ -11,6 +11,7 @@ import PostureLegend from "@/components/posture-legend";
 import {
   LANGUAGE_LABELS,
   addDays,
+  agendaFields,
   buildCalendarItems,
   formatCalendarDate,
   formatCalendarTime,
@@ -146,7 +147,7 @@ export default async function TodaysMassPage({
         found ? formatCalendarDate(mass.startsAt, false, locale) : null,
         `${t("Kl. ")}${formatCalendarTime(mass.startsAt, locale)}`,
         mass.place?.name,
-        mass.language ? t(LANGUAGE_LABELS[mass.language]) : null,
+        t(LANGUAGE_LABELS[agendaFields(mass).language ?? "nb"] ?? "Annet språk"),
       ].filter(Boolean)
     : [];
 

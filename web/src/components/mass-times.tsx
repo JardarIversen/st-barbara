@@ -8,8 +8,7 @@ import { cn } from "@/lib/utils";
 import {
   PARISH_REGIONS,
   addDays,
-  calendarPlaceLabel,
-  calendarTitle,
+  agendaFields,
   comingSunday,
   formatCalendarTime,
   formatDayMonthRange,
@@ -21,8 +20,7 @@ import {
   type ScheduleOverviewGroup,
   type ScheduleOverviewRow,
 } from "@/lib/calendar";
-import AgendaList, { LanguageBadge, StatusBadge } from "./agenda-list";
-import LaterAgenda from "./later-agenda";
+import AgendaList, { AgendaLanguage, AgendaChange } from "./agenda-list";
 import ContentLanguage from "./content-language";
 import { cameBackRecently } from "./navigation-history";
 import PlaceFilter, { STICKY_TOOLBAR } from "./place-filter";
@@ -77,7 +75,6 @@ export default function MassTimes({
       ),
     [items, nowDate, place],
   );
-  const placeLabel = place === "all" ? undefined : placeFilterLabel(place);
 
   useEffect(() => {
     if (initialView === "fast" && !cameBackRecently())
@@ -123,7 +120,7 @@ export default function MassTimes({
         </Link>
       </div>
       <NextMasses items={placeItems} today={today} place={place} />
-      <ThisWeek items={placeItems} today={today} place={placeLabel} />
+      <ThisWeek items={placeItems} today={today} />
       <Later items={placeItems} today={today} calendarHref={calendarHref} />
       <section
         id="faste-messetider"
@@ -208,10 +205,7 @@ function NextMasses({
 
   return (
     <section aria-labelledby="next-mass" className="mt-7">
-      <h2
-        id="next-mass"
-        className="mb-3 text-sm font-semibold text-primary"
-      >
+      <h2 id="next-mass" className="mb-3 text-sm font-semibold text-primary">
         {place === "all" ? t("Neste messe") : t("Neste messer")}
       </h2>
       {cards.length ? (
@@ -278,9 +272,8 @@ function NextMassCard({
         </span>
       </div>
     );
-  const title = distinctiveTitle(calendarTitle(item));
-  const showLanguage =
-    item.language && (item.language !== "nb" || locale === "en");
+  const fields = agendaFields(item);
+  const title = distinctiveTitle(fields.title);
   return (
     <Link
       href={item.href}
@@ -296,15 +289,15 @@ function NextMassCard({
           {t("kl.")} {formatCalendarTime(item.startsAt, locale)}
         </span>
       </time>
-      {(title || showLanguage || item.changeLabel) && (
+      {(title || fields.language || item.changeLabel) && (
         <span className="mt-1 flex flex-wrap items-center gap-1.5 text-sm leading-snug text-muted-foreground group-hover:text-foreground">
           {title && (
             <ContentLanguage original={item.titleOriginal}>
               {title}
             </ContentLanguage>
           )}
-          {showLanguage && <LanguageBadge language={item.language!} />}
-          <ChangeBadge item={item} />
+          <AgendaLanguage language={fields.language} />
+          <AgendaChange item={item} />
         </span>
       )}
     </Link>
@@ -323,10 +316,8 @@ export function CalendarChanges({
   hideWhenEmpty?: boolean;
   className?: string;
 }) {
-  const { locale, t } = useTranslations();
-  const relativeDay = useRelativeDay(today);
-  const changes = items;
-  if (!changes.length)
+  const { t } = useTranslations();
+  if (!items.length)
     return hideWhenEmpty ? null : (
       <p
         className={cn(
@@ -349,58 +340,7 @@ export function CalendarChanges({
       <h2 id="changes" className="text-sm font-semibold text-foreground">
         {t("Endringer de neste ukene")}
       </h2>
-      <ul className="mt-3 divide-y divide-primary/10">
-        {changes.map((item) => (
-          <li key={item.id}>
-            <Link
-              href={item.href}
-              className="focus-ring group -mx-2 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 rounded-sm px-2 py-2.5 text-sm hover:bg-primary/5 sm:grid-cols-[9rem_minmax(0,1fr)]"
-            >
-              <span className="flex flex-col tabular-nums text-muted-foreground sm:flex-row sm:gap-1">
-                <span>{relativeDay(item.startsAt)}</span>
-                <span>
-                  <span aria-hidden className="max-sm:hidden">
-                    ·{" "}
-                  </span>
-                  {formatCalendarTime(item.startsAt, locale)}
-                </span>
-              </span>
-              <span className="min-w-0">
-                <span className="flex flex-wrap items-center gap-1.5">
-                  <span
-                    className={cn(
-                      "font-medium group-hover:text-primary",
-                      item.status === "cancelled"
-                        ? "text-muted-foreground line-through decoration-1"
-                        : "text-foreground",
-                    )}
-                  >
-                    <ContentLanguage original={item.titleOriginal}>
-                      {calendarTitle(item)}
-                    </ContentLanguage>
-                  </span>
-                  {item.places[0] && (
-                    <span
-                      translate="no"
-                      className="notranslate text-muted-foreground"
-                    >
-                      {calendarPlaceLabel(item.places[0])}
-                    </span>
-                  )}
-                  <ChangeBadge item={item} />
-                </span>
-                {item.publicNote && (
-                  <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-                    <ContentLanguage original={item.noteOriginal}>
-                      {item.publicNote}
-                    </ContentLanguage>
-                  </span>
-                )}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <AgendaList items={items} today={today} view="changes" />
     </section>
   );
 }
@@ -409,11 +349,9 @@ export function CalendarChanges({
 function ThisWeek({
   items,
   today,
-  place,
 }: {
   items: CalendarListItem[];
   today: string;
-  place?: string;
 }) {
   const { locale, t } = useTranslations();
   const end = comingSunday(today);
@@ -438,13 +376,7 @@ function ThisWeek({
         {t("Denne uken")}
       </SectionHeading>
       {week.length ? (
-        <AgendaList
-          items={week}
-          today={today}
-          from={today}
-          place={place}
-          compact
-        />
+        <AgendaList items={week} today={today} from={today} />
       ) : (
         <p className="border-t border-border pt-4 text-sm text-muted-foreground">
           {t("Ingen messer eller arrangementer denne uken.")}
@@ -484,7 +416,7 @@ function Later({
         )}
       </p>
       {special.length ? (
-        <LaterAgenda items={special} />
+        <AgendaList items={special} today={today} />
       ) : (
         <p className="border-t border-border pt-4 text-sm text-muted-foreground">
           {t("Ikke noe spesielt de neste ukene. Messene går som vanlig.")}
@@ -494,25 +426,14 @@ function Later({
         href={calendarHref}
         className={cn(buttonVariants({ variant: "outline" }), "mt-5")}
       >
-        {t("Se alle messer og arrangementer i kalenderen")}{" "}
+        <span className="sm:hidden">{t("Hele kalenderen")}</span>
+        <span className="max-sm:hidden">
+          {t("Se alle messer og arrangementer i kalenderen")}
+        </span>
         <span aria-hidden>→</span>
       </Link>
     </section>
   );
-}
-
-function ChangeBadge({
-  item,
-}: {
-  item: Pick<CalendarListItem, "status" | "changeLabel">;
-}) {
-  const { t } = useTranslations();
-  if (item.status === "cancelled")
-    return <StatusBadge tone="alert">{t("Avlyst")}</StatusBadge>;
-  if (item.status === "postponed")
-    return <StatusBadge tone="alert">{t("Utsatt")}</StatusBadge>;
-  if (item.changeLabel) return <StatusBadge>{t(item.changeLabel)}</StatusBadge>;
-  return null;
 }
 
 /** The regular pattern, so nobody has to work out «the Saturday before the third Sunday». */
@@ -634,7 +555,6 @@ function exceptionText(
 
 function PlanRow({ row }: { row: ScheduleOverviewRow }) {
   const { locale, t } = useTranslations();
-  const showLanguage = row.language !== "nb" || locale === "en";
   return (
     <li className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:gap-x-4">
       <span className="text-lg font-semibold leading-7 tabular-nums text-primary">
@@ -642,7 +562,7 @@ function PlanRow({ row }: { row: ScheduleOverviewRow }) {
       </span>
       <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 py-0.5 text-sm leading-6 text-muted-foreground">
         {!row.weekly && <span className="text-foreground">{row.rule}</span>}
-        {showLanguage && <LanguageBadge language={row.language} />}
+        <AgendaLanguage language={row.language || "nb"} />
         {row.notes && <span>{row.notes}</span>}
       </span>
       <span className="col-start-2 text-sm leading-6 sm:col-start-auto sm:py-0.5 sm:text-right">

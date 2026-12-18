@@ -319,6 +319,7 @@ export default function CalendarExplorer({
                 items={grouped.get(key)!}
                 today={today}
                 from={startDate}
+                view="calendar"
               />
             ) : (
               <p className="border-b border-border pb-6 text-sm text-muted-foreground">

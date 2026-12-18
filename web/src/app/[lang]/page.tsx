@@ -5,11 +5,12 @@ import Link from "@/i18n/link";
 import { buttonVariants } from "@/components/ui/button";
 import AnnouncementBoard from "@/components/announcement-board";
 import ArticleCard from "@/components/article-card";
-import AgendaList, { LanguageBadge } from "@/components/agenda-list";
+import AgendaList, { AgendaLanguage } from "@/components/agenda-list";
 import PlaceText from "@/components/place-text";
 import JsonLd from "@/components/json-ld";
 import {
   addDays,
+  agendaFields,
   comingSunday,
   buildCalendarItems,
   formatArticleDate,
@@ -216,11 +217,11 @@ export default async function Home() {
                     </span>
                   </Link>
                 </p>
-                <p
-                  translate="no"
-                  className="notranslate mt-2 text-muted-foreground"
-                >
-                  {massAddress(mainMass)}
+                <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-muted-foreground">
+                  <span translate="no" className="notranslate">
+                    {massAddress(mainMass)}
+                  </span>
+                  <AgendaLanguage language={agendaFields(mainMass).language} />
                 </p>
               </div>
               <div className="lg:border-l lg:border-border lg:pl-12">
@@ -238,10 +239,9 @@ export default async function Home() {
                         {t("kl.")}{" "}
                         {formatCalendarTime(soonerMass.startsAt, locale)}
                       </Link>
-                      {soonerMass.language &&
-                        (soonerMass.language !== "nb" || locale === "en") && (
-                          <LanguageBadge language={soonerMass.language} />
-                        )}
+                      <AgendaLanguage
+                        language={agendaFields(soonerMass).language}
+                      />
                     </p>
                   </>
                 )}
@@ -265,13 +265,7 @@ export default async function Home() {
             {t("Denne uken")}
           </h2>
           <div className="mt-7">
-            <AgendaList
-              items={calendarItems}
-              today={today}
-              from={today}
-              place="Kongsberg"
-              compact
-            />
+            <AgendaList items={calendarItems} today={today} from={today} />
           </div>
           {!calendarItems.length && (
             <p className="py-8 text-muted-foreground">
@@ -288,12 +282,7 @@ export default async function Home() {
                   {t("Et utvalg av arrangementer, høytider og endringer")}
                 </p>
               </div>
-              <AgendaList
-                items={laterItems}
-                today={today}
-                place="Kongsberg"
-                compact
-              />
+              <AgendaList items={laterItems} today={today} />
             </>
           )}
           <p className="mt-4 text-sm text-muted-foreground">

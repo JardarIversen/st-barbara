@@ -31,6 +31,7 @@ import {
 import {
   EVENT_TYPE_LABELS,
   LANGUAGE_LABELS,
+  agendaFields,
   resolveScheduledMass,
   calendarItemFromEvent,
   calendarDateRange,
@@ -116,6 +117,7 @@ export default async function CalendarDetailPage({
 
   // A Mass in Norwegian or English is followed with the order of Mass from the booklet, with
   // its own readings in place when the newsletter has them. Other languages have no booklet.
+  const displayLanguage = agendaFields(item).language;
   const massLanguage = liturgyLanguage(item.language);
   const showLiturgy =
     item.eventType === "mass" && !cancelled && massLanguage !== null;
@@ -242,13 +244,13 @@ export default async function CalendarDetailPage({
               : t("Sted kommer")}
           </dd>
         </div>
-        {item.language && (
+        {displayLanguage && (
           <div>
             <dt className="text-sm font-medium text-muted-foreground">
               {t("Språk")}
             </dt>
             <dd className="mt-1 text-sm text-foreground">
-              {t(LANGUAGE_LABELS[item.language])}
+              {t(LANGUAGE_LABELS[displayLanguage] ?? "Annet språk")}
             </dd>
           </div>
         )}

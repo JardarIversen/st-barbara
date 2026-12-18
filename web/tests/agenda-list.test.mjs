@@ -1,19 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { laterAgendaFields, shortAgendaMessage } from "../src/lib/calendar.ts";
+import { agendaFields, shortAgendaMessage } from "../src/lib/calendar.ts";
 
 const mass = { title: "Midnattsmesse", eventType: "mass", places: [] };
 
-test("Later displays Norwegian for a Mass without a language, without changing the source", () => {
-  assert.equal(laterAgendaFields(mass).language, "nb");
+test("The agenda displays Norwegian for a Mass without a language, without changing the source", () => {
+  assert.equal(agendaFields(mass).language, "nb");
   assert.equal(mass.language, undefined);
-  assert.equal(laterAgendaFields({ ...mass, language: "pl" }).language, "pl");
+  assert.equal(agendaFields({ ...mass, language: "pl" }).language, "pl");
+  assert.equal(agendaFields({ ...mass, language: "other" }).language, "other");
   assert.equal(
-    laterAgendaFields({ ...mass, language: "other" }).language,
-    "other",
-  );
-  assert.equal(
-    laterAgendaFields({
+    agendaFields({
       ...mass,
       title: "Christmas party",
       eventType: "social",
@@ -22,17 +19,17 @@ test("Later displays Norwegian for a Mass without a language, without changing t
   );
 });
 
-test("Later keeps languages in either locale's title ahead of the default", () => {
+test("The agenda keeps languages in either locale's title ahead of the default", () => {
   for (const [title, language] of [
     ["Engelsk messe", "en"],
     ["Polish Mass", "pl"],
     ["Julemesse på engelsk", "en"],
     ["Evening Mass in Spanish", "es"],
   ]) {
-    assert.equal(laterAgendaFields({ ...mass, title }).language, language);
+    assert.equal(agendaFields({ ...mass, title }).language, language);
   }
   assert.deepEqual(
-    laterAgendaFields({
+    agendaFields({
       ...mass,
       eventType: "other",
       title: "Ortodoks julegudstjeneste på ukrainsk",
@@ -41,20 +38,20 @@ test("Later keeps languages in either locale's title ahead of the default", () =
   );
 });
 
-test("Later separates venues without repeating towns or guessing church names", () => {
+test("The agenda separates venues without repeating towns or guessing church names", () => {
   const places = [
     { name: "Rjukan kirke", locality: "Rjukan" },
     { name: "Mo kirke", locality: "Dalen" },
     { name: "Notodden" },
   ];
-  const row = laterAgendaFields({ ...mass, title: "Messe på Rjukan", places });
+  const row = agendaFields({ ...mass, title: "Messe på Rjukan", places });
   assert.equal(row.title, "Messe");
   assert.deepEqual(row.venues, [
     { name: "Rjukan kirke", locality: undefined },
     { name: "Mo kirke", locality: "Dalen" },
     { name: "Notodden", locality: undefined },
   ]);
-  const party = laterAgendaFields({
+  const party = agendaFields({
     ...mass,
     title: "Juletrefest på Raumyr skole",
     eventType: "social",

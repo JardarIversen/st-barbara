@@ -1,269 +1,291 @@
 "use client";
 
+import { useId, useState, useSyncExternalStore } from "react";
+import {
+  Ban,
+  CalendarClock,
+  Clock3,
+  FileText,
+  Languages,
+  MapPin,
+  MapPinned,
+} from "lucide-react";
 import { useTranslations } from "@/i18n/client";
-
 import Link from "@/i18n/link";
-import ContentLanguage from "./content-language";
-import AnnouncementTags from "./announcement-tags";
-import { cn } from "@/lib/utils";
 import {
   LANGUAGE_LABELS,
   addDays,
   calendarDayGroups,
-  calendarPlaceLabel,
-  calendarTitle,
   formatCalendarDate,
   formatCalendarTime,
+  formatShortDate,
   isDateOnlyRange,
+  agendaFields,
+  shortAgendaMessage,
   todayInOslo,
   type CalendarListItem,
 } from "@/lib/calendar";
+import ContentLanguage from "./content-language";
+import { Button } from "./ui/button";
+import styles from "./agenda-list.module.css";
 
-/** Status that changes whether someone should come: never colour alone. */
-export function StatusBadge({
-  tone = "notice",
-  children,
-}: {
-  tone?: "notice" | "alert";
-  children: React.ReactNode;
-}) {
-  return (
-    <span
-      className={`relative z-10 inline-flex items-center rounded-xs px-1.5 py-px text-xs font-medium ${tone === "alert" ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}
-    >
-      {children}
-    </span>
-  );
-}
-
-export function LanguageBadge({ language }: { language: string }) {
-  const { t } = useTranslations();
-  return (
-    <span className="inline-flex items-center rounded-xs border border-border px-1.5 py-px font-sans text-xs font-medium text-muted-foreground">
-      {t(LANGUAGE_LABELS[language] ?? "Annet språk")}
-    </span>
-  );
-}
+type AgendaView = "overview" | "calendar" | "changes";
 
 export default function AgendaList({
   items,
   today,
   from,
-  place,
-  compact = false,
+  view = "overview",
 }: {
   items: CalendarListItem[];
   today: string;
   from?: string;
-  /** The place the list is already filtered to; its name is not repeated on every row. */
-  place?: string;
-  /** Front page: the day sits beside its entries instead of above them. */
-  compact?: boolean;
+  view?: AgendaView;
 }) {
   const { locale, t } = useTranslations();
-  const renderItems = (date: string, dayItems: CalendarListItem[]) => (
-    <ul className="divide-y divide-border/60">
-      {dayItems.map((item) => {
-        const cancelled = item.status === "cancelled";
-        const title = calendarTitle(item);
-        const multipleDays =
-          todayInOslo(new Date(item.endsAt ?? item.startsAt)) !== item.dateKey;
-        const fullNote =
-          item.publicNote ||
-          (item.eventType !== "mass" ? item.summary : undefined);
-        // Front page: the notice tag already says it, and the notice itself is beside the list.
-        const note =
-          compact && item.announcements?.length ? undefined : fullNote;
-        const places = item.places.map(calendarPlaceLabel).filter(
-          (name) =>
-            // «Messe på Rjukan» already says «Rjukan kirke».
-            !title
-              .toLocaleLowerCase("nb-NO")
-              .includes(name.split(" ")[0].toLocaleLowerCase("nb-NO")) &&
-            !(
-              place &&
-              name
-                .toLocaleLowerCase("nb-NO")
-                .includes(place.toLocaleLowerCase("nb-NO"))
-            ),
-        );
-        return (
-          <li key={item.id}>
-            <div
-              className={cn(
-                "group relative -mx-2 grid items-start gap-x-3 rounded-sm px-2 py-3 transition-colors hover:bg-muted/70 sm:gap-x-4",
-                compact
-                  ? "grid-cols-[3.25rem_minmax(0,1fr)] sm:grid-cols-[4rem_minmax(0,1fr)]"
-                  : "grid-cols-[3.5rem_minmax(0,1fr)_0.75rem] sm:grid-cols-[4rem_minmax(0,1fr)_0.75rem]",
-              )}
-            >
-              {isDateOnlyRange(item) ? (
-                <span className="pt-1 text-xs leading-5 text-muted-foreground">
-                  {t("Flere dager")}
-                </span>
-              ) : (
-                <time
-                  dateTime={item.startsAt}
-                  className={`pt-0.5 text-lg font-semibold tabular-nums leading-6 ${cancelled ? "text-muted-foreground line-through" : "text-primary"}`}
-                >
-                  {formatCalendarTime(item.startsAt, locale)}
-                </time>
-              )}
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="leading-7">
-                    <Link
-                      href={item.href}
-                      className={`text-[0.95rem] font-medium after:absolute after:inset-0 after:rounded-sm group-hover:text-primary ${cancelled ? "text-muted-foreground line-through decoration-1" : "text-foreground"}`}
-                    >
-                      <ContentLanguage original={item.titleOriginal}>
-                        {title}
-                      </ContentLanguage>
-                    </Link>
-                    {places.length > 0 && (
-                      <span
-                        translate="no"
-                        className="notranslate text-[0.95rem] text-muted-foreground"
-                      >
-                        <span aria-hidden>{"\u00a0· "}</span>
-                        <span className="sr-only">, </span>
-                        <span className="whitespace-nowrap">
-                          {places.join(" · ")}
-                        </span>
-                      </span>
-                    )}
-                  </span>
-                  {item.language &&
-                    item.eventType === "mass" &&
-                    (item.language !== "nb" || locale === "en") && (
-                      <LanguageBadge language={item.language} />
-                    )}
-                  {cancelled && (
-                    <StatusBadge tone="alert">{t("Avlyst")}</StatusBadge>
-                  )}
-                  {item.status === "postponed" && (
-                    <StatusBadge tone="alert">{t("Utsatt")}</StatusBadge>
-                  )}
-                  {item.changeLabel && !cancelled && (
-                    <StatusBadge>{t(item.changeLabel)}</StatusBadge>
-                  )}
-                  <AnnouncementTags items={item.announcements} />
-                </div>
-                {multipleDays && (
-                  <p className="text-xs leading-5 text-muted-foreground">
-                    {item.dateKey < date
-                      ? `${t("Fra")} ${formatCalendarDate(item.startsAt, false, locale)} · `
-                      : ""}
-                    {`${t("Til")} ${formatCalendarDate(item.endsAt!, false, locale)}`}
-                  </p>
-                )}
-                {note && note !== item.title && (
-                  <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
-                    <ContentLanguage original={item.noteOriginal}>
-                      {note}
-                    </ContentLanguage>
-                  </p>
-                )}
-              </div>
-              {!compact && (
-                <span
-                  aria-hidden
-                  className="pt-1 text-muted-foreground/60 group-hover:text-primary"
-                >
-                  ›
-                </span>
-              )}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
-
-  if (compact)
+  const tomorrow = addDays(today, 1);
+  const relativeDay = (date: string) =>
+    date === today ? t("I dag") : date === tomorrow ? t("I morgen") : undefined;
+  // The changes box summarises the same days. Don't duplicate navigation anchors.
+  if (view === "changes")
     return (
-      <div className="border-b border-border">
-        {calendarDayGroups(items, from).map(([date, dayItems]) => {
-          const sunday = new Date(`${date}T12:00:00Z`).getUTCDay() === 0;
-          const day = new Date(`${date}T12:00:00Z`);
-          const weekday = new Intl.DateTimeFormat(
-            locale === "en" ? "en-GB" : "nb-NO",
-            { timeZone: "UTC", weekday: "long" },
-          ).format(day);
-          const shortWeekday = new Intl.DateTimeFormat(
-            locale === "en" ? "en-GB" : "nb-NO",
-            { timeZone: "UTC", weekday: "short" },
-          ).format(day);
-          const dayMonth = new Intl.DateTimeFormat(
-            locale === "en" ? "en-GB" : "nb-NO",
-            { timeZone: "UTC", day: "numeric", month: "short" },
-          ).format(day);
-          const label =
-            date === today
-              ? t("I dag")
-              : date === addDays(today, 1)
-                ? t("I morgen")
-                : weekday.charAt(0).toLocaleUpperCase(locale) +
-                  weekday.slice(1);
-          return (
-            <section
-              key={date}
-              id={`day-${date}`}
-              data-agenda-date={date}
-              aria-label={formatCalendarDate(
-                `${date}T12:00:00Z`,
-                false,
-                locale,
-              )}
-              className={cn(
-                "grid grid-cols-[5.25rem_minmax(0,1fr)] gap-x-2 border-t border-border sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-x-4",
-                sunday &&
-                  "-mx-3 rounded-sm border-transparent bg-muted/70 px-3 [&+section]:border-transparent",
-              )}
-            >
-              <h3 className="py-3 text-sm leading-6">
-                <time dateTime={date} className="flex flex-col">
-                  <span
-                    className={cn(
-                      "font-semibold",
-                      sunday || date === today
-                        ? "text-primary"
-                        : "text-foreground",
-                    )}
-                  >
-                    {label}
-                  </span>
-                  <span className="whitespace-nowrap text-muted-foreground">
-                    {date === today || date === addDays(today, 1)
-                      ? `${shortWeekday} ${dayMonth}`
-                      : dayMonth}
-                  </span>
-                </time>
-              </h3>
-              {renderItems(date, dayItems)}
-            </section>
-          );
-        })}
+      <div className={`${styles.list} ${styles.summary}`} data-locale={locale}>
+        <ul className={styles.group}>
+          {items.map((item) => (
+            <AgendaRow
+              key={item.id}
+              item={item}
+              view={view}
+              day={item.dateKey}
+              dateLabel={
+                relativeDay(item.dateKey) ??
+                formatShortDate(item.startsAt, locale)
+              }
+            />
+          ))}
+        </ul>
       </div>
     );
-
   return (
-    <div className="space-y-4">
-      {calendarDayGroups(items, from).map(([date, dayItems]) => (
-        <section key={date} id={`day-${date}`} data-agenda-date={date}>
-          <h3 className="mb-1 flex items-center gap-3 border-b border-border pb-2 text-sm font-semibold text-foreground">
-            <time dateTime={date}>
-              {formatCalendarDate(`${date}T12:00:00Z`, false, locale)}
-            </time>
-            {date === today && (
-              <span className="rounded-full bg-primary px-2 py-0.5 text-[0.65rem] font-semibold text-background">
-                {t("I dag")}
-              </span>
-            )}
-          </h3>
-          {renderItems(date, dayItems)}
-        </section>
-      ))}
+    <div className={styles.list} data-locale={locale}>
+      {calendarDayGroups(items, from).map(([date, rows]) => {
+        const noon = `${date}T12:00:00Z`;
+        const sunday = new Date(noon).getUTCDay() === 0;
+        const heading = `agenda-${date}`;
+        const relative = relativeDay(date);
+        return (
+          <section
+            key={date}
+            id={`day-${date}`}
+            className={styles.group}
+            data-agenda-date={date}
+            data-sunday={sunday || undefined}
+          >
+            <h3 id={heading}>
+              {relative && <span>{relative} · </span>}
+              <time dateTime={date}>
+                {formatCalendarDate(noon, false, locale)}
+              </time>
+            </h3>
+            <ul aria-labelledby={heading}>
+              {rows.map((item) => (
+                <AgendaRow key={item.id} item={item} day={date} view={view} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </div>
+  );
+}
+
+export function AgendaLanguage({ language }: { language?: string }) {
+  const { t } = useTranslations();
+  if (!language) return null;
+  return (
+    <span className={`${styles.pair} ${styles.language}`}>
+      <Languages aria-hidden />
+      <span className="sr-only">{t("Språk")}: </span>
+      <span>{t(LANGUAGE_LABELS[language] ?? "Annet språk")}</span>
+    </span>
+  );
+}
+
+export function AgendaChange({
+  item,
+}: {
+  item: Pick<CalendarListItem, "status" | "changeLabel">;
+}) {
+  const { t } = useTranslations();
+  const cancelled = item.status === "cancelled";
+  const postponed = item.status === "postponed";
+  const change = cancelled ? "Avlyst" : postponed ? "Utsatt" : item.changeLabel;
+  const ChangeIcon = cancelled
+    ? Ban
+    : change === "Annet sted"
+      ? MapPinned
+      : change === "Endret tid"
+        ? Clock3
+        : CalendarClock;
+  if (!change) return null;
+  return (
+    <span
+      data-alert={cancelled || postponed || undefined}
+      className={`${styles.pair} ${styles.change}`}
+    >
+      <ChangeIcon aria-hidden />
+      {t(change)}
+    </span>
+  );
+}
+
+function AgendaRow({
+  item,
+  day,
+  view,
+  dateLabel,
+}: {
+  item: CalendarListItem;
+  day: string;
+  view: AgendaView;
+  dateLabel?: string;
+}) {
+  const { locale, t } = useTranslations();
+  const { title, venues, language } = agendaFields(item);
+  const cancelled = item.status === "cancelled";
+  // Keep details alongside the programme link in the full calendar.
+  const note =
+    view === "overview" && item.announcements?.length
+      ? undefined
+      : item.publicNote ||
+        (item.eventType !== "mass" ? item.summary : undefined);
+  const end =
+    item.endsAt && todayInOslo(new Date(item.endsAt)) !== item.dateKey
+      ? item.endsAt
+      : undefined;
+  const time = (
+    <span className={styles.time}>
+      {isDateOnlyRange(item) ? (
+        <span className="block text-xs leading-4">{t("Flere dager")}</span>
+      ) : (
+        <time dateTime={item.startsAt}>
+          {formatCalendarTime(item.startsAt, locale)}
+        </time>
+      )}
+    </span>
+  );
+  return (
+    <li data-cancelled={cancelled || undefined}>
+      {dateLabel ? (
+        <span className={styles.when}>
+          <span>{dateLabel}</span>
+          {time}
+        </span>
+      ) : (
+        time
+      )}
+      <Link className={`${styles.title} focus-ring`} href={item.href}>
+        <ContentLanguage original={item.titleOriginal}>{title}</ContentLanguage>
+      </Link>
+      <AgendaChange item={item} />
+      <div className={styles.facts}>
+        <span className={`${styles.pair} ${styles.place}`}>
+          <MapPin aria-hidden />
+          <span>
+            <span className="sr-only">{t("Sted")}: </span>
+            {venues.length
+              ? venues.map(({ name, locality }, i) => (
+                  <span className={styles.venue} key={i} translate="no">
+                    {name}
+                    {locality && (
+                      <span className={styles.town}>, {locality}</span>
+                    )}
+                  </span>
+                ))
+              : t("Ikke oppgitt")}
+          </span>
+        </span>
+        <AgendaLanguage language={language} />
+      </div>
+      {view !== "changes" && Boolean(item.announcements?.length) && (
+        <div className={styles.notices}>
+          {item.announcements?.map((a) => (
+            <Link
+              key={a.slug}
+              className={`${styles.pair} ${styles.notice} focus-ring`}
+              href={`/kunngjoringer/${a.slug}`}
+            >
+              <FileText aria-hidden />
+              <span>
+                <ContentLanguage original={a.originalFields?.includes("title")}>
+                  {a.title}
+                </ContentLanguage>
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
+      {(end || (note && note !== item.title)) && (
+        <div className={styles.note}>
+          {end && (
+            <span>
+              {item.dateKey < day &&
+                `${t("Fra")} ${formatCalendarDate(item.startsAt, false, locale)} · `}
+              {t("Til")} {formatCalendarDate(end, false, locale)}
+            </span>
+          )}
+          {note && note !== item.title && (
+            <Description text={note} original={item.noteOriginal} />
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+// Before hydration (or without JavaScript) leave the whole note readable.
+const subscribe = () => () => {};
+function Description({ text, original }: { text: string; original?: boolean }) {
+  const { t } = useTranslations();
+  const id = useId();
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+  const [expanded, setExpanded] = useState(false);
+  const brief = shortAgendaMessage(text);
+  if (!ready || brief === text)
+    return (
+      <p>
+        <ContentLanguage original={original}>{text}</ContentLanguage>
+      </p>
+    );
+  const shown = expanded ? text : brief;
+  // Keep the control with a short closing phrase, never on a line by itself.
+  const ending = shown.match(/(?:^|\s)((?:\S+\s+){0,2}\S+)$/u)?.[1] ?? "";
+  const last = original
+    ? ""
+    : expanded && ending.length <= 20
+      ? ending
+      : (shown.match(/(?:^|\s)((?:kl\. )?\S{1,18})$/u)?.[1] ?? "");
+  const body = shown.slice(0, shown.length - last.length);
+  return (
+    <p id={id}>
+      <ContentLanguage original={original}>{body}</ContentLanguage>
+      <span className={styles.finish}>
+        {last}
+        <Button
+          type="button"
+          variant="link"
+          size="xs"
+          aria-controls={id}
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+        >
+          {expanded ? t("Vis mindre") : t("Vis mer")}
+        </Button>
+      </span>
+    </p>
   );
 }

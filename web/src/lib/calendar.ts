@@ -604,8 +604,8 @@ const titleLanguages = new Map([
   ["spanish", "es"],
 ]);
 
-/** Display fields for «Senere» only. Never write an assumed language back to the calendar. */
-export function laterAgendaFields(item: CalendarListItem) {
+/** Display fields shared by the agenda, Mass cards and details. Never write an assumed language back to the calendar. */
+export function agendaFields(item: CalendarListItem) {
   let title = calendarTitle(item);
   const venues = item.places.map(({ name, locality }) => ({
     name,
